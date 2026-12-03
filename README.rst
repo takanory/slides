@@ -141,7 +141,7 @@ HTMLとスライドは `slides.takanory.net`_ で参照できます。
    - * `PyCon mini 東海 2025 <https://tokai.pycon.jp/2025/>`__
      * Aichi, Japan
      * 2025 Nov
-     * Talk
+     * LT
      * ja
      * 🐱ネコチャン絵文字をドキュメントに入れよう！
      * `Slides <https://slides.takanory.net/slides/20251108tokai>`__
