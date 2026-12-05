@@ -21,6 +21,27 @@ HTMLとスライドは `slides.takanory.net`_ で参照できます。
 
 .. include from here
 
+2027
+====
+.. list-table::
+   :header-rows: 1
+   :widths: 20, 10, 10, 5, 5, 40, 10
+
+   - * event
+     * location
+     * date
+     * type
+     * lang
+     * title
+     * resource
+   - * `Open Source Conference 2027 Osaka <https://event.ospn.jp/osc2027-osaka/>`__
+     * Osaka, Japan
+     * 2027 Jan
+     * Talk
+     * ja
+     * TBD
+     * `Slides <https://slides.takanory.net/slides/20270130oscosaka>`__
+
 2026
 ====
 .. list-table::
