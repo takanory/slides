@@ -34,7 +34,7 @@ Recently started to travel to rural Japan to teach at Python Boot Camps and enjo
 
 His hobbies are playing the trumpet, bouldering, Lego and puzzles.
 
-* 2026 December: [PSF Community Service Awards](https://www.python.org/community/awards/psf-awards/#december-2021)
+* 2021 December: [PSF Community Service Awards](https://www.python.org/community/awards/psf-awards/#december-2021)
 * 2026 Q2: [PSF Fellow Member](https://www.python.org/psf/fellows/)
 
 ---
@@ -47,7 +47,7 @@ His hobbies are playing the trumpet, bouldering, Lego and puzzles.
 各国PyConやPython Boot Campで訪れた土地で、現地のクラフトビールを飲むことが楽しみ。
 フェレットとビールとレゴが好き。趣味は吹奏楽(トランペット)とボルダリング。
 
-* 2026年12月: [PSF Community Service Awards](https://www.python.org/community/awards/psf-awards/#december-2021)
+* 2021年12月: [PSF Community Service Awards](https://www.python.org/community/awards/psf-awards/#december-2021)
 * 2026年Q2: [PSF Fellow Member](https://www.python.org/psf/fellows/)
 
 ## Books
