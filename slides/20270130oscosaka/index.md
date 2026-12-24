@@ -92,16 +92,18 @@ Takanori Suzuki
 
 ### **lazy import**（3.15） {nekochan}`skip`
 
-### 使うときまで**読み込まない**
+### モジュールの**遅延インポート**
 
-* `import`の前に`lazy`を付けるだけで**起動が速く**なる[^pep810]
+* `import`文に`lazy`**キーワード**を付ける[^pep810]
+* **起動が速く**なる
 
 ```{code-block} python
 lazy import json
 lazy from pathlib import Path
 
 print("start")  # まだ読み込まれていない
-print(json.dumps({"beer": "IPA"}))  # ここでjsonを読み込む
+# ここでjsonモジュールが読み込まれる
+print(json.dumps({"beer": "IPA"}))
 ```
 
 [^pep810]: [PEP 810 – Explicit lazy imports](https://peps.python.org/pep-0810/)
@@ -125,9 +127,9 @@ jsan.dumps({})  # ここでModuleNotFoundError
 
 ### **frozendict**（3.15） {nekochan}`kamon`
 
-### **書き換えられない**辞書
+### **イミュータブル**（不変）の辞書
 
-* 作ったあとに変更すると**エラー**になる[^pep814]
+* 要素の追加、値の変更が**できない**[^pep814]
 
 ```{code-block} python
 >>> beer = frozendict(name="IPA", price=800)
@@ -144,7 +146,7 @@ TypeError: 'frozendict' object does not support
 
 ### `frozendict`の**使いどころ**
 
-* うっかり**書き換えたくない**設定や定数
+* **書き換えたくない**設定や定数
 * **辞書のキー**にできる（普通の辞書はできない）
 
 ```{code-block} python
@@ -158,8 +160,8 @@ new_beer = beer | {"price": 900}
 
 ### f-stringsとの**違い**
 
-* f-strings: すぐに**文字列**になる
-* t-strings: 文字列にする前の**部品**のまま持っている[^pep750]
+* f-strings: **文字列**になるため、どこが固定でどこが埋め込まれたかあとからわからない
+* t-strings: **Template型**になり、固定の文字列と埋め込まれた値を区別できる[^pep750]
 
 ```{code-block} python
 >>> name = "IPA"
@@ -175,38 +177,38 @@ Template(strings=('Hello ', ''),
 
 ### t-stringsの**使いどころ**
 
-* 埋め込む値だけを**加工**できる
+* **SQLインジェクション**や**XSS**を防ぐ
+* [t-sql](https://github.com/nhumrich/t-sql)、[tdom](https://github.com/t-strings/tdom)などの**ライブラリ**に渡す
 
 ```{code-block} python
-from html import escape
-from string.templatelib import Interpolation
+import tsql  # SQL用のライブラリ
+name = "' OR 1=1; --"  # 悪意のあるSQL
+tsql.render(t"SELECT * FROM users WHERE name={name}")
+# RenderedQuery(sql='SELECT * FROM users WHERE name=?',
+#               values=["' OR 1=1; --"])
+```
 
-def html(template):
-    result = ""
-    for part in template:
-        if isinstance(part, Interpolation):  # 埋め込む値
-            part = escape(str(part.value))
-        result += part
-    return result
-name = "<script>"
-print(html(t"<p>{name}</p>"))  # <p>&lt;script&gt;</p>
+```{code-block} python
+from tdom import html  # HTML用のライブラリ
+name = "<script>"  # 悪意のあるHTML
+html(t"<p>{name}</p>")  # <p>&lt;script&gt;</p>
 ```
 
 ## **うれしい**改善 {nekochan}`yatta`
 
-* **REPL**の改善（3.13、3.14）
+* **対話モード**（REPL）の改善（3.13、3.14）
 * **エラーメッセージ**の改善（3.13~3.15）
 * **Zstandard**で圧縮（3.14）
 
-### **REPL**の改善（3.13、3.14） {nekochan}`banzai`
+### **対話モード**（REPL）の改善 {nekochan}`banzai`
 
 ### REPLの**おもな改善点**
 
 * 3.13: プロンプトとエラーが**カラー**に
-* 3.13: **複数行**をまとめて編集できる
-* 3.13: `exit`で**終了**できる（`()`は不要）
+* 3.13: **複数行**をまとめて編集
+* 3.13: `exit`で**終了**（`()`は不要）
 * 3.14: コードを**シンタックスハイライト**
-* 3.14: {kbd}`Tab`補完が`import`文にも**対応**
+* 3.14: **タブ補完**が`import`文にも対応
 
 ### REPLを**動かしてみる**
 
@@ -229,7 +231,7 @@ TypeError: open() got an unexpected keyword
 >>> whille True:
 SyntaxError: invalid syntax. Did you mean 'while'?
 
-# 3.15: ほかの言語のメソッド名
+# 3.15: 他のプログラミング言語のメソッド名
 >>> [1, 2, 3].push(4)
 AttributeError: 'list' object has no attribute 'push'.
     Did you mean '.append'?
@@ -237,7 +239,7 @@ AttributeError: 'list' object has no attribute 'push'.
 
 ### **Zstandard**で圧縮（3.14）
 
-* **速くてよく縮む**圧縮形式が標準ライブラリに[^pep784]
+* **高効率で高速**な圧縮形式が標準ライブラリに[^pep784]
 * `tarfile`や`zipfile`でも使える
 
 ```{code-block} python
@@ -271,18 +273,11 @@ print(zstd.decompress(compressed) == data)  # True
 * 3.13で実験的に導入、3.14で**正式サポート**[^pep779]
 * `python3.14t`で実行。**ライブラリの対応**に注意
 
-```{code-block} python
-from concurrent.futures import ThreadPoolExecutor
-
-with ThreadPoolExecutor() as executor:
-    results = list(executor.map(work, data))
-```
-
 [^pep779]: [PEP 779 – Criteria for supported status for free-threaded Python](https://peps.python.org/pep-0779/)
 
 ### **`concurrent.interpreters`**（3.14）
 
-* 1つのプロセスの中で**複数のPython**を動かす[^pep734]
+* 1つのプロセスの中で**複数のPythonインタープリター**を動かす[^pep734]
 * **通常版**のPythonで並列計算できる
 * データは**共有されない**ので、受け渡しが必要
 
@@ -294,6 +289,13 @@ with InterpreterPoolExecutor() as executor:
 ```
 
 [^pep734]: [PEP 734 – Multiple Interpreters in the Stdlib](https://peps.python.org/pep-0734/)
+
+### 3つの**Executor**の違い
+
+```{image} images/executors.svg
+:alt: ThreadPoolExecutor、InterpreterPoolExecutor、ProcessPoolExecutorの違い
+:width: 100%
+```
 
 ### **JIT**コンパイラー（3.13~3.15）
 
