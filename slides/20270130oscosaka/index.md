@@ -90,9 +90,9 @@ Takanori Suzuki
 * **frozendict**（3.15）
 * **t-strings**（3.14）
 
-### **lazy import**（3.15） {nekochan}`skip`
+### **lazy import**（3.15） {nekochan}`utatane`
 
-### モジュールの**遅延インポート**
+### モジュールの**遅延インポート** {nekochan}`mada`
 
 * `import`文に`lazy`**キーワード**を付ける[^pep810]
 * **起動が速く**なる
@@ -108,7 +108,7 @@ print(json.dumps({"beer": "IPA"}))
 
 [^pep810]: [PEP 810 – Explicit lazy imports](https://peps.python.org/pep-0810/)
 
-### `lazy import`の**注意点**
+### `lazy import`の**注意点** {nekochan}`ng`
 
 * 関数、クラス、`try`の中には**書けない**
 * モジュールがないエラーは**使うとき**に出る
@@ -125,7 +125,7 @@ print("start")
 jsan.dumps({})  # ここでModuleNotFoundError
 ```
 
-### **frozendict**（3.15） {nekochan}`kamon`
+### **frozendict**（3.15） {nekochan}`freeze`
 
 ### **イミュータブル**（不変）の辞書
 
@@ -144,7 +144,7 @@ TypeError: 'frozendict' object does not support
 
 [^pep814]: [PEP 814 – Add frozendict built-in type](https://peps.python.org/pep-0814/)
 
-### `frozendict`の**使いどころ**
+### `frozendict`の**使いどころ** {nekochan}`hirameita`
 
 * **書き換えたくない**設定や定数
 * **辞書のキー**にできる（普通の辞書はできない）
@@ -156,7 +156,7 @@ stock = {beer: 10}  # 辞書のキーに使う
 new_beer = beer | {"price": 900}
 ```
 
-### **t-strings**（3.14） {nekochan}`miru`
+### **t-strings**（3.14） {nekochan}`memo`
 
 ### f-stringsとの**違い**
 
@@ -175,7 +175,7 @@ Template(strings=('Hello ', ''),
 
 [^pep750]: [PEP 750 – Template Strings](https://peps.python.org/pep-0750/)
 
-### t-stringsの**使いどころ**
+### t-stringsの**使いどころ** {nekochan}`barrier`
 
 * **SQLインジェクション**や**XSS**を防ぐ
 * [t-sql](https://github.com/nhumrich/t-sql)、[tdom](https://github.com/t-strings/tdom)などの**ライブラリ**に渡す
@@ -200,9 +200,9 @@ html(t"<p>{name}</p>")  # <p>&lt;script&gt;</p>
 * **エラーメッセージ**の改善（3.13~3.15）
 * **Zstandard**で圧縮（3.14）
 
-### **対話モード**（REPL）の改善 {nekochan}`banzai`
+### **対話モード**（REPL）の改善 {nekochan}`mukiau`
 
-### REPLの**おもな改善点**
+### REPLの**おもな改善点** {nekochan}`naruhodo`
 
 * 3.13: プロンプトとエラーが**カラー**に
 * 3.13: **複数行**をまとめて編集
@@ -210,11 +210,11 @@ html(t"<p>{name}</p>")  # <p>&lt;script&gt;</p>
 * 3.14: コードを**シンタックスハイライト**
 * 3.14: **タブ補完**が`import`文にも対応
 
-### REPLを**動かしてみる**
+### REPLを**動かしてみる** {nekochan}`work`
 
 ```{image} images/repl.gif
 :alt: Python 3.14のREPLを操作している画面
-:width: 75%
+:width: 70%
 ```
 
 ### **エラーメッセージ**の改善（3.13~3.15）
@@ -237,7 +237,7 @@ AttributeError: 'list' object has no attribute 'push'.
     Did you mean '.append'?
 ```
 
-### **Zstandard**で圧縮（3.14）
+### **Zstandard**で圧縮（3.14） {nekochan}`itabasami`
 
 * **高効率で高速**な圧縮形式が標準ライブラリに[^pep784]
 * `tarfile`や`zipfile`でも使える
@@ -253,7 +253,7 @@ print(zstd.decompress(compressed) == data)  # True
 
 [^pep784]: [PEP 784 – Adding Zstandard to the standard library](https://peps.python.org/pep-0784/)
 
-## **高速化** {nekochan}`isogu`
+## **高速化** {nekochan}`sinkansen`
 
 * **フリースレッド**（3.13、3.14）
 * **`concurrent.interpreters`**（3.14）
@@ -267,7 +267,7 @@ print(zstd.decompress(compressed) == data)  # True
   * 通信などの**待ち時間**が多い処理には有効
 * 並列に計算できる方法が**増えてきた**
 
-### **フリースレッド**（3.13、3.14）
+### **フリースレッド**（3.13、3.14） {nekochan}`choo-choo-train`
 
 * **GILなし**のPython。スレッドで並列計算
 * 3.13で実験的に導入、3.14で**正式サポート**[^pep779]
@@ -290,14 +290,14 @@ with InterpreterPoolExecutor() as executor:
 
 [^pep734]: [PEP 734 – Multiple Interpreters in the Stdlib](https://peps.python.org/pep-0734/)
 
-### 3つの**Executor**の違い
+### 3つの**Executor**の違い {nekochan}`hueta`
 
 ```{image} images/executors.svg
 :alt: ThreadPoolExecutor、InterpreterPoolExecutor、ProcessPoolExecutorの違い
 :width: 100%
 ```
 
-### **JIT**コンパイラー（3.13~3.15）
+### **JIT**コンパイラー（3.13~3.15） {nekochan}`robot`
 
 * 実行中に、よく使う処理を**機械語に変換**して高速化
 * まだ**実験的**な機能で、標準では**オフ**
@@ -312,9 +312,9 @@ with InterpreterPoolExecutor() as executor:
 * 新プロファイラー**Tachyon**（3.15）
 * **デバッガーインターフェース**（3.14）
 
-### **Tachyon**（3.15） {nekochan}`isogu`
+### **Tachyon**（3.15） {nekochan}`jikan`
 
-### 新しい**プロファイラー**
+### 新しい**プロファイラー** {nekochan}`megane`
 
 * **どこが遅いか**を調べるツール[^pep799]
 * 対象のプログラムを**ほとんど遅くしない**
@@ -329,7 +329,7 @@ with InterpreterPoolExecutor() as executor:
 
 [^pep799]: [PEP 799 – A dedicated profiling package](https://peps.python.org/pep-0799/)
 
-### **フレームグラフ**で見る
+### **フレームグラフ**で見る {nekochan}`fire`
 
 * 横幅が**広い**ほど、時間がかかっている処理[^flamegraph]
 
@@ -367,7 +367,7 @@ with InterpreterPoolExecutor() as executor:
 * 仕事で使っている人：**ライブラリの対応**を確認して3.14か3.15
 * 3.12以前の人：新機能がたくさん。**アップグレード**しよう
 
-## **参考資料** {nekochan}`miru`
+## **参考資料** {nekochan}`benkyou`
 
 ### [Python Monthly Topics](https://gihyo.jp/list/group/Python-Monthly-Topics): 3.13
 
@@ -387,7 +387,7 @@ with InterpreterPoolExecutor() as executor:
 * [新プロファイラーTachyonの紹介](https://gihyo.jp/article/2026/11/monthly-python-2611)
 * [イミュータブルな辞書frozendictの紹介](https://gihyo.jp/article/2026/12/monthly-python-2612)
 
-### [PyCon JP TV](https://tv.pycon.jp/)の動画
+### [PyCon JP TV](https://tv.pycon.jp/)の動画 {nekochan}`camera`
 
 * [#43: Python 3.13の新機能を試す - 2024-08-09](https://tv.pycon.jp/episode/43.html)
 * [#54: Python 3.14の新機能を試す - 2025-07-04](https://tv.pycon.jp/episode/54.html)
