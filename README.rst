@@ -39,7 +39,7 @@ HTMLとスライドは `slides.takanory.net`_ で参照できます。
      * 2027 Jan
      * Talk
      * ja
-     * TBD
+     * Python 3.13~3.15の新機能総まとめ
      * `Slides <https://slides.takanory.net/slides/20270130oscosaka>`__
 
 2026
