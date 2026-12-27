@@ -90,7 +90,7 @@ Takanori Suzuki
 ### リリースハイライト
 
 * 3.13: REPLのカラー化、フリースレッドの実験ビルド
-* 3.14: t-strings、リモートデバッグ、Zstandard、REPLでシンタックスハイライト
+* 3.14: t-strings、リモートデバッグ、Zstandard、`concurrent.interpreters`、REPLでシンタックスハイライト
 * 3.15: 遅延インポート、frozendict、新プロファイラーTachyon
 
 ## **注目**の新機能 {nekochan}`kitai`
@@ -430,6 +430,8 @@ with InterpreterPoolExecutor() as executor:
 {fab}`github` [takanory](https://github.com/takanory/)
 {fab}`linkedin` [takanory](https://www.linkedin.com/in/takanory/)
 {fab}`untappd` [takanory](https://untappd.com/user/takanory/)
+
+[ネコチャン絵文字](https://note.com/shikamatsu/n/nd217dc0617db): しかまつさん作成・配布
 
 ![takanory profile](/assets/images/sokidan-square.jpg)
 ![kuro-chan and kuri-chan](/assets/images/kurokuri.jpg)
