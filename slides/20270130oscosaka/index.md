@@ -13,15 +13,17 @@ Takanori Suzuki
 
 ## 今日**はなすこと** {nekochan}`osirase`
 
-* **注目**の新機能
-* **うれしい**改善
-* **高速化**
-* **調査ツール**の進化
+* Pythonは現在も**進化**を続けている
+* Python 3.13~3.15の新機能を**4つに分けて**紹介
+  * **注目**の新機能
+  * **うれしい**改善
+  * **高速化**
+  * **調査ツール**の進化
 
 ### 今日の**ゴール** {nekochan}`soccer`
 
-* Python 3.13~3.15の新機能を紹介
-* 最新の機能を知ってアップグレードするか考えよう
+* 新機能の**便利なポイント**を知る
+* 最新の機能を知って**アップグレード**するか考える
 
 ## Photos 📷 Tweets 🐦 👍
 
@@ -51,6 +53,13 @@ Takanori Suzuki
 [`www.pycon.jp`](https://www.pycon.jp)
 
 ![pycon jp logo](/assets/images/pyconjp_logo.png)
+
+### **PyCon JP 2027**
+
+* 日程：2027年9月24日(金)~26日(日)
+* 場所：静岡・沼津 **プラサヴェルデ**
+* URL：[`2027.pycon.jp`](https://2027.pycon.jp/)
+* **主催メンバー**募集中
 
 ### PyCon JP Associationブース
 
@@ -82,15 +91,15 @@ Takanori Suzuki
 
 * 3.13: REPLのカラー化、フリースレッドの実験ビルド
 * 3.14: t-strings、リモートデバッグ、Zstandard、REPLでシンタックスハイライト
-* 3.15: `lazy imports`、`frozendict`、新プロファイラー「Tachyon」
+* 3.15: 遅延インポート、frozendict、新プロファイラーTachyon
 
 ## **注目**の新機能 {nekochan}`kitai`
 
-* **lazy import**（3.15）
+* **遅延インポート**（lazy import）（3.15）
 * **frozendict**（3.15）
 * **t-strings**（3.14）
 
-### **lazy import**（3.15） {nekochan}`utatane`
+### **遅延インポート**（lazy import）（3.15） {nekochan}`utatane`
 
 ### モジュールの**遅延インポート** {nekochan}`mada`
 
@@ -108,7 +117,13 @@ print(json.dumps({"beer": "IPA"}))
 
 [^pep810]: [PEP 810 – Explicit lazy imports](https://peps.python.org/pep-0810/)
 
-### `lazy import`の**注意点** {nekochan}`ng`
+### 遅延インポートが**うれしい**パターン
+
+* **コマンドライン**でヘルプを表示するとき
+* **ユニットテスト**
+* 依存ライブラリが多い**サーバープログラム**
+
+### 遅延インポートの**注意点** {nekochan}`ng`
 
 * 関数、クラス、`try`の中には**書けない**
 * モジュールがないエラーは**使うとき**に出る
@@ -129,7 +144,7 @@ jsan.dumps({})  # ここでModuleNotFoundError
 
 ### **イミュータブル**（不変）の辞書
 
-* 要素の追加、値の変更が**できない**[^pep814]
+* 要素の追加、削除、値の変更が**できない**[^pep814]
 
 ```{code-block} python
 >>> beer = frozendict(name="IPA", price=800)
@@ -178,7 +193,7 @@ Template(strings=('Hello ', ''),
 ### t-stringsの**使いどころ** {nekochan}`barrier`
 
 * **SQLインジェクション**や**XSS**を防ぐ
-* [t-sql](https://github.com/nhumrich/t-sql)、[tdom](https://github.com/t-strings/tdom)などの**ライブラリ**に渡す
+* [t-sql](https://github.com/nhumrich/t-sql)、[tdom](https://github.com/t-strings/tdom)などの**ライブラリ**を使用する
 
 ```{code-block} python
 import tsql  # SQL用のライブラリ
@@ -312,12 +327,17 @@ with InterpreterPoolExecutor() as executor:
 * 新プロファイラー**Tachyon**（3.15）
 * **デバッガーインターフェース**（3.14）
 
-### **Tachyon**（3.15） {nekochan}`jikan`
+### **Tachyon**（3.15） {nekochan}`angel`
+
+```{image} images/tachyon-logo.png
+:alt: Tachyonのロゴ
+:width: 40%
+```
 
 ### 新しい**プロファイラー** {nekochan}`megane`
 
 * **どこが遅いか**を調べるツール[^pep799]
-* 対象のプログラムを**ほとんど遅くしない**
+* 対象のプログラムに**負荷をかけない**
 * 動作中のプログラムにも**あとから**接続できる
 
 ```{code-block} bash
@@ -328,6 +348,14 @@ with InterpreterPoolExecutor() as executor:
 ```
 
 [^pep799]: [PEP 799 – A dedicated profiling package](https://peps.python.org/pep-0799/)
+
+### さまざまな**出力形式**
+
+* `--pstats`: **テキスト**の表（標準）
+* `--flamegraph`: **フレームグラフ**（HTML）
+* `--heatmap`: 行ごとの**ヒートマップ**（HTML）
+* `--gecko`: **Firefox Profiler**用のデータ
+* `--live`: **リアルタイム**に表示
 
 ### **フレームグラフ**で見る {nekochan}`fire`
 
@@ -356,7 +384,7 @@ with InterpreterPoolExecutor() as executor:
 
 ## まとめ {nekochan}`good`
 
-* **注目**の新機能：`lazy import`、`frozendict`、t-strings
+* **注目**の新機能：遅延インポート、frozendict、t-strings
 * **うれしい**改善：REPL、エラーメッセージ、Zstandard
 * **高速化**：フリースレッド、`concurrent.interpreters`、JIT
 * **調査ツール**の進化：Tachyon、デバッガーインターフェース
