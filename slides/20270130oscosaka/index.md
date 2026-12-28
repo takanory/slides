@@ -63,10 +63,14 @@ Takanori Suzuki
 
 ### PyCon JP Associationブース
 
-```{image} images/pyconjp-booth.jpg
-:alt: PyCon JP Associationブース
-:width: 70%
-```
+* **Pythonクイズ**に挑戦！
+* 成績優秀者に**Tシャツ**をプレゼント
+
+% 写真を入れるときは、以下のコメントを外す
+% ```{image} images/pyconjp-booth.jpg
+% :alt: PyCon JP Associationブース
+% :width: 70%
+% ```
 
 ### **BeProud** Inc. 🏢
 
