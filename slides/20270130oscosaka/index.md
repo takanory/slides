@@ -91,7 +91,7 @@ Takanori Suzuki
 
 * 3.13：REPLのカラー化、フリースレッドの実験ビルド
 * 3.14：t-strings、デバッガーインターフェース、Zstandard、`concurrent.interpreters`、REPLでシンタックスハイライト
-* 3.15：遅延インポート、frozendict、新プロファイラーTachyon
+* 3.15：遅延インポート、frozendict、標準の文字コードがUTF-8に、新プロファイラーTachyon
 
 ## **注目**の新機能 {nekochan}`kitai`
 
@@ -192,8 +192,8 @@ Template(strings=('Hello ', ''),
 
 ### t-stringsの**使いどころ** {nekochan}`barrier`
 
-* **ライブラリ**が、埋め込まれた値を**安全に処理**
-* [t-sql](https://github.com/nhumrich/t-sql)：**SQLインジェクション**、[tdom](https://github.com/t-strings/tdom)：**XSS**
+* **SQLインジェクション**や**XSS**対策の**ライブラリ**
+* [t-sql](https://github.com/nhumrich/t-sql)（SQL用）、[tdom](https://github.com/t-strings/tdom)（HTML用）など
 
 ```{code-block} python
 import tsql  # SQL用のライブラリ
@@ -305,7 +305,7 @@ print(zstd.decompress(compressed) == data)  # True
 
 * **GILなし**のPython。スレッドで並列計算
 * 3.13で実験的に導入、3.14で**正式サポート**[^pep779]
-* `python3.14t`で実行。**ライブラリの対応**に注意
+* `python3.14t`で実行。**対応ライブラリ**を確認
 * 1スレッドの処理は**少し遅く**なる
 
 [^pep779]: [PEP 779 – Criteria for supported status for free-threaded Python](https://peps.python.org/pep-0779/)
@@ -396,7 +396,7 @@ with InterpreterPoolExecutor() as executor:
 
 ```{code-block} bash
 # プロセスID 1234のプログラムに接続
-# 同じバージョン同士で接続。管理者権限が必要な場合あり
+# 同じバージョン同士のみ。管理者権限が必要な場合あり
 % python3.14 -m pdb -p 1234
 ```
 
