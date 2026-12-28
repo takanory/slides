@@ -213,6 +213,7 @@ html(t"<p>{name}</p>")  # <p>&lt;script&gt;</p>
 
 * **対話モード**（REPL）の改善（3.13、3.14）
 * **エラーメッセージ**の改善（3.13~3.15）
+* 標準の文字コードが**UTF-8**に（3.15）
 * **Zstandard**で圧縮（3.14）
 
 ### **対話モード**（REPL）の改善 {nekochan}`mukiau`
@@ -251,6 +252,24 @@ SyntaxError: invalid syntax. Did you mean 'while'?
 AttributeError: 'list' object has no attribute 'push'.
     Did you mean '.append'?
 ```
+
+### 標準の文字コードが**UTF-8**に（3.15） {nekochan}`daijoubu`
+
+* `encoding`を省略すると**UTF-8**になる[^pep686]
+* Windowsでの**文字化け**やエラーが減る
+
+```{code-block} python
+# 3.14まで: 日本語のWindowsではShift_JIS（cp932）
+# 3.15から: どの環境でもUTF-8
+with open("beer.txt") as f:
+    print(f.read())
+
+# Shift_JISのファイルは指定が必要になる
+with open("sjis.txt", encoding="cp932") as f:
+    print(f.read())
+```
+
+[^pep686]: [PEP 686 – Make UTF-8 mode default](https://peps.python.org/pep-0686/)
 
 ### **Zstandard**で圧縮（3.14） {nekochan}`itabasami`
 
@@ -388,7 +407,7 @@ with InterpreterPoolExecutor() as executor:
 ## まとめ {nekochan}`good`
 
 * **注目**の新機能：遅延インポート、frozendict、t-strings
-* **うれしい**改善：対話モード（REPL）、エラーメッセージ、Zstandard
+* **うれしい**改善：対話モード（REPL）、エラーメッセージ、UTF-8、Zstandard
 * **高速化**：フリースレッド、`concurrent.interpreters`、JIT
 * **調査ツール**の進化：Tachyon、デバッガーインターフェース
 
@@ -397,6 +416,9 @@ with InterpreterPoolExecutor() as executor:
 * これから始める人：**3.15**
 * 仕事で使っている人：**ライブラリの対応**を確認して3.14か3.15
 * 3.12以前の人：新機能がたくさん。**アップグレード**しよう
+  * 3.13で**削除された標準ライブラリ**に注意（`cgi`など）[^pep594]
+
+[^pep594]: [PEP 594 – Removing dead batteries from the standard library](https://peps.python.org/pep-0594/)
 
 ## **参考資料** {nekochan}`benkyou`
 
