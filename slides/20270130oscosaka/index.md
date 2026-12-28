@@ -23,7 +23,7 @@ Takanori Suzuki
 ### 今日の**ゴール** {nekochan}`soccer`
 
 * 新機能の**便利なポイント**を知る
-* 最新の機能を知って**アップグレード**するか考える
+* **アップグレード**するか考える
 
 ## Photos 📷 Tweets 🐦 👍
 
@@ -70,10 +70,10 @@ Takanori Suzuki
 
 ### **BeProud** Inc. 🏢
 
-* [BeProud](https://www.beproud.jp/): Pythonシステム開発、コンサル
-* [connpass](https://connpass.com/): IT勉強会支援プラットフォーム
-* [PyQ](https://pyq.jp/): Python独学プラットフォーム
-* [TRACERY](https://tracery.jp/): システム開発ドキュメントサービス
+* [BeProud](https://www.beproud.jp/)：Pythonシステム開発、コンサル
+* [connpass](https://connpass.com/)：IT勉強会支援プラットフォーム
+* [PyQ](https://pyq.jp/)：Python独学プラットフォーム
+* [TRACERY](https://tracery.jp/)：システム開発ドキュメントサービス
 
 ![BeProud logos](/assets/images/beproud-logos.png)
 
@@ -89,9 +89,9 @@ Takanori Suzuki
 
 ### リリースハイライト
 
-* 3.13: REPLのカラー化、フリースレッドの実験ビルド
-* 3.14: t-strings、リモートデバッグ、Zstandard、`concurrent.interpreters`、REPLでシンタックスハイライト
-* 3.15: 遅延インポート、frozendict、新プロファイラーTachyon
+* 3.13：REPLのカラー化、フリースレッドの実験ビルド
+* 3.14：t-strings、デバッガーインターフェース、Zstandard、`concurrent.interpreters`、REPLでシンタックスハイライト
+* 3.15：遅延インポート、frozendict、新プロファイラーTachyon
 
 ## **注目**の新機能 {nekochan}`kitai`
 
@@ -121,12 +121,12 @@ print(json.dumps({"beer": "IPA"}))
 
 * **コマンドライン**でヘルプを表示するとき
 * **ユニットテスト**
-* 依存ライブラリが多い**サーバープログラム**
+* 依存ライブラリが多い**サーバーの起動**
 
 ### 遅延インポートの**注意点** {nekochan}`ng`
 
 * 関数、クラス、`try`の中には**書けない**
-* モジュールがないエラーは**使うとき**に出る
+* モジュールがないエラーは**使うまで**出ない
 
 ```{code-block} python
 def main():
@@ -175,8 +175,8 @@ new_beer = beer | {"price": 900}
 
 ### f-stringsとの**違い**
 
-* f-strings: **文字列**になるため、どこが固定でどこが埋め込まれたかあとからわからない
-* t-strings: **Template型**になり、固定の文字列と埋め込まれた値を区別できる[^pep750]
+* f-strings：**文字列**になるため、固定の部分と埋め込んだ値を、あとから区別できない
+* t-strings：**Template型**になり、固定の文字列と埋め込まれた値を区別できる[^pep750]
 
 ```{code-block} python
 >>> name = "IPA"
@@ -192,8 +192,8 @@ Template(strings=('Hello ', ''),
 
 ### t-stringsの**使いどころ** {nekochan}`barrier`
 
-* **SQLインジェクション**や**XSS**を防ぐ
-* [t-sql](https://github.com/nhumrich/t-sql)、[tdom](https://github.com/t-strings/tdom)などの**ライブラリ**を使用する
+* **ライブラリ**が、埋め込まれた値を**安全に処理**
+* [t-sql](https://github.com/nhumrich/t-sql)：**SQLインジェクション**、[tdom](https://github.com/t-strings/tdom)：**XSS**
 
 ```{code-block} python
 import tsql  # SQL用のライブラリ
@@ -219,11 +219,11 @@ html(t"<p>{name}</p>")  # <p>&lt;script&gt;</p>
 
 ### REPLの**おもな改善点** {nekochan}`naruhodo`
 
-* 3.13: プロンプトとエラーが**カラー**に
-* 3.13: **複数行**をまとめて編集
-* 3.13: `exit`で**終了**（`()`は不要）
-* 3.14: コードを**シンタックスハイライト**
-* 3.14: **タブ補完**が`import`文にも対応
+* 3.13：プロンプトとエラーが**カラー**に
+* 3.13：**複数行**をまとめて編集
+* 3.13：`exit`で**終了**（`()`は不要）
+* 3.14：コードを**シンタックスハイライト**
+* 3.14：**タブ補完**が`import`文にも対応
 
 ### REPLを**動かしてみる** {nekochan}`work`
 
@@ -287,6 +287,7 @@ print(zstd.decompress(compressed) == data)  # True
 * **GILなし**のPython。スレッドで並列計算
 * 3.13で実験的に導入、3.14で**正式サポート**[^pep779]
 * `python3.14t`で実行。**ライブラリの対応**に注意
+* 1スレッドの処理は**少し遅く**なる
 
 [^pep779]: [PEP 779 – Criteria for supported status for free-threaded Python](https://peps.python.org/pep-0779/)
 
@@ -344,6 +345,7 @@ with InterpreterPoolExecutor() as executor:
 # グラフ（HTML）で出力
 % python3.15 -m profiling.sampling run --flamegraph beer.py
 # 動作中のプログラムをリアルタイムに表示
+# 同じバージョン同士で接続。管理者権限が必要な場合あり
 % python3.15 -m profiling.sampling attach --live 1234
 ```
 
@@ -351,11 +353,11 @@ with InterpreterPoolExecutor() as executor:
 
 ### さまざまな**出力形式**
 
-* `--pstats`: **テキスト**の表（標準）
-* `--flamegraph`: **フレームグラフ**（HTML）
-* `--heatmap`: 行ごとの**ヒートマップ**（HTML）
-* `--gecko`: **Firefox Profiler**用のデータ
-* `--live`: **リアルタイム**に表示
+* `--pstats`：**テキスト**の表（標準）
+* `--flamegraph`：**フレームグラフ**（HTML）
+* `--heatmap`：行ごとの**ヒートマップ**（HTML）
+* `--gecko`：**Firefox Profiler**用のデータ
+* `--live`：**リアルタイム**に表示
 
 ### **フレームグラフ**で見る {nekochan}`fire`
 
@@ -366,7 +368,7 @@ with InterpreterPoolExecutor() as executor:
 :width: 100%
 ```
 
-[^flamegraph]: 画像: [Python 3.15の新プロファイラーTachyonの紹介 | gihyo.jp](https://gihyo.jp/article/2026/11/monthly-python-2611)
+[^flamegraph]: 画像：[Python 3.15の新プロファイラーTachyonの紹介 | gihyo.jp](https://gihyo.jp/article/2026/11/monthly-python-2611)
 
 ### **デバッガーインターフェース**（3.14）
 
@@ -375,6 +377,7 @@ with InterpreterPoolExecutor() as executor:
 
 ```{code-block} bash
 # プロセスID 1234のプログラムに接続
+# 同じバージョン同士で接続。管理者権限が必要な場合あり
 % python3.14 -m pdb -p 1234
 ```
 
@@ -385,7 +388,7 @@ with InterpreterPoolExecutor() as executor:
 ## まとめ {nekochan}`good`
 
 * **注目**の新機能：遅延インポート、frozendict、t-strings
-* **うれしい**改善：REPL、エラーメッセージ、Zstandard
+* **うれしい**改善：対話モード（REPL）、エラーメッセージ、Zstandard
 * **高速化**：フリースレッド、`concurrent.interpreters`、JIT
 * **調査ツール**の進化：Tachyon、デバッガーインターフェース
 
@@ -431,7 +434,7 @@ with InterpreterPoolExecutor() as executor:
 {fab}`linkedin` [takanory](https://www.linkedin.com/in/takanory/)
 {fab}`untappd` [takanory](https://untappd.com/user/takanory/)
 
-[ネコチャン絵文字](https://note.com/shikamatsu/n/nd217dc0617db): しかまつさん作成・配布
+[ネコチャン絵文字](https://note.com/shikamatsu/n/nd217dc0617db)：しかまつさん作成・配布
 
 ![takanory profile](/assets/images/sokidan-square.jpg)
 ![kuro-chan and kuri-chan](/assets/images/kurokuri.jpg)
