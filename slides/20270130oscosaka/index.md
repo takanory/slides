@@ -91,7 +91,7 @@ Takanori Suzuki
 
 ### リリーススケジュール
 
-* 毎年10月にリリース、5年でEnd of Life
+* 毎年10月にリリース、5年で**サポート終了**
 
 ![](https://devguide.python.org/_static/release-cycle.svg) [^downloads]
 
@@ -329,6 +329,7 @@ print(zstd.decompress(compressed) == data)  # True
 ```{code-block} python
 from concurrent.futures import InterpreterPoolExecutor
 
+# 関数workを、複数のインタープリターで並列に実行
 with InterpreterPoolExecutor() as executor:
     results = list(executor.map(work, data))
 ```
