@@ -25,28 +25,34 @@ Takanori Suzuki
 * 新機能の**便利なポイント**を知る
 * **アップグレード**するか考える
 
-## Photos 📷 Tweets 🐦 👍
+## Photos {nekochan}`camera` Tweets {nekochan}`kuchibue` {nekochan}`good`
 
 `#osc27os` / `@takanory`
 
-### [`slides.takanory.net`](https://slides.takanory.net/) 💻
+### [`slides.takanory.net`](https://slides.takanory.net/) {nekochan}`presen`
 
 ```{image} images/slides-takanory-net.png
 :alt: slides.takanory.net
 :width: 80%
 ```
 
-## **Who** am I? / お前 **誰よ** 👤
+## **Who** am I? / お前 **誰よ** {nekochan}`hai`
 
 * Takanori Suzuki / 鈴木 たかのり ({fab}`twitter` [@takanory](https://twitter.com/takanory))
 * [BeProud](https://www.beproud.jp/) 取締役 / Python Climber
 * [PyCon JP Association](https://www.pycon.jp/) 代表理事
 * [Python Boot Camp](https://www.pycon.jp/support/bootcamp.html) 講師、[Python mini Hack-a-thon](https://pyhack.connpass.com/) 主催、[Pythonボルダリング部](https://kabepy.connpass.com/) 部長
 
-![takanory profile](/assets/images/sokidan-square.jpg)
-![kuro-chan and kuri-chan](/assets/images/kurokuri.jpg)
+```{image} /assets/images/sokidan-square.jpg
+:alt: takanory profile
+:height: 150px
+```
+```{image} /assets/images/kurokuri.jpg
+:alt: kuro-chan and kuri-chan
+:height: 150px
+```
 
-### PyCon JP **Association** 🐍
+### PyCon JP **Association** {nekochan}`hebi`
 
 日本国内のPythonユーザのために、**Pythonの普及及び開発支援**を行うために、継続的にカンファレンス(**PyCon**)を開くことを目的とした **非営利組織**
 
@@ -72,7 +78,7 @@ Takanori Suzuki
 % :width: 70%
 % ```
 
-### **BeProud** Inc. 🏢
+### **BeProud** Inc. {nekochan}`suit`
 
 * [BeProud](https://www.beproud.jp/)：Pythonシステム開発、コンサル
 * [connpass](https://connpass.com/)：IT勉強会支援プラットフォーム
