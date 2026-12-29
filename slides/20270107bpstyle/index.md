@@ -1,4 +1,6 @@
-# **Star Wars**と私(仮)
+# **STAR WARS**と私
+
+**新たなる冒険**
 
 Takanori Suzuki
 
@@ -9,21 +11,21 @@ BPStyle 192 / 2027 Jan 7
 ```
 
 ```{star-wars-intro}
-:intro-text: 遠い昔、はるか彼方の銀河系で....
-:logo: Star Wars と私
+:intro-text: 遠い昔　はるか彼方の銀河系で....
+:logo: STAR WARSと私
 :episode: Episode 192
 :subtitle: A NEW VENTURE
 
-2027年、Star Warsは公開50周年を迎える。世界中のファンが、この記念すべき年を祝おうとしていた。
+2027年、STAR WARSは公開50周年を迎える。世界中のファンが、この記念すべき年を祝おうとしていた。
 
-そのころBPStyleでは、一人のPythonistaが必殺技として自身のStar Warsとの思い出を語ろうとしている。そこには映画だけでなくStar Warsワールドが拡がっていた。
+そのころBPStyleでは、一人のPythonistaが必殺技として自身のSTAR WARSとの思い出を語ろうとしている。そこには映画だけでなくSTAR WARSワールドが拡がっていた。
 
 いま、新たなる冒険の幕が上がる....
 ```
 
 ## **映画**と私
 
-### Star Wars、**見たことある**人？
+### STAR WARS、**見たことある**人？
 
 ### 最初の**出会い**
 
@@ -53,10 +55,35 @@ BPStyle 192 / 2027 Jan 7
 ### 今年は**公開50周年**！
 
 * 2月19日(金)：1977年公開当時の[**オリジナル版**](https://www.starwars.com/news/star-wars-50th-anniversary-theatrical-release)を[日本でも上映](https://hollywoodreporter.jp/movies/230710/)
-* 5月28日(金)：新作[**『Star Wars: Starfighter』**](https://www.phileweb.com/news/hobby/202612/01/8757.html)が公開
+* 5月28日(金)：新作[**『STAR WARS: Starfighter』**](https://www.phileweb.com/news/hobby/202612/01/8757.html)が公開
   * これは**見に行くつもり**
 
 ## **レゴ**と私
+
+### **LEGO STAR WARS**との出会い
+
+* 元々**レゴが好き**だった
+* **1999年**に[LEGO STAR WARS](https://www.lego.com/ja-jp/themes/star-wars)が発売開始
+* これは**買わねば！！**と購入
+  * Episode Iのセットが中心
+
+% 写真を入れるときは、以下のコメントを外す
+% ```{image} images/lego-episode1.jpg
+% :alt: 購入したEpisode Iのレゴ
+% :width: 60%
+% ```
+
+### 最新の[**デス・スター**](https://www.lego.com/ja-jp/product/death-star-75419)がすごい
+
+* 9,023ピース、ミニフィギュア38体
+* **値段も凄い**：174,980円
+
+```{image} images/lego-death-star.jpg
+:alt: レゴのデス・スター
+:width: 60%
+```
+
+### **広い家**に住みたい...
 
 ## **ディズニーランド**と私
 
