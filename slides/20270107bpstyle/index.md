@@ -87,6 +87,57 @@ BPStyle 192 / 2027 Jan 7
 
 ## **ディズニーランド**と私
 
+### ディズニーランドには**興味がない**
+
+* でも、カリフォルニアとフロリダには**STAR WARSエリア**がある
+  * Star Wars: Galaxy's Edge
+* **いくしかない！！**
+
+### **PyCon US**のあとに訪問
+
+* **2023年**と**2026年**の2回
+* 回ったのは、ほぼ**STAR WARSエリアのみ**
+  * [ディズニーランドの公式マップ](https://disneyland.disney.go.com/en/maps/)
+
+### **ミレニアム・ファルコン**(1/1スケール)
+
+```{image} /20230617pyhackcon/images/millennium-falcon.jpg
+:alt: 実物大のミレニアム・ファルコン
+:width: 65%
+```
+
+### [**ライズ・オブ・ザ・レジスタンス**](https://disneyland.disney.go.com/attractions/disneyland/star-wars-rise-of-the-resistance/)がまじですごい
+
+```{image} images/rise-of-the-resistance.jpg
+:alt: ライズ・オブ・ザ・レジスタンスの入り口
+:width: 70%
+```
+
+### **ストームトルーパー**と
+
+```{image} /20230617pyhackcon/images/trooper.jpg
+:alt: ストームトルーパーとの写真
+:width: 40%
+```
+
+### **ハン・ソロ**と
+
+```{image} images/han-solo.jpg
+:alt: ハン・ソロとの写真
+:width: 70%
+```
+
+### [**カンティーナ**](https://disneyland.disney.go.com/dining/disneyland/ogas-cantina/)でビールを飲む
+
+```{image} images/cantina.jpg
+:alt: オーガのカンティーナ
+:width: 66%
+```
+```{image} images/cantina-beer.jpg
+:alt: カンティーナで飲んだビール
+:width: 21%
+```
+
 ## **セレブレーション**と私
 
 ## **まとめ**
