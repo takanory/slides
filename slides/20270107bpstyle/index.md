@@ -64,7 +64,7 @@ BPStyle 192 / 2027 Jan 7
 
 * 元々**レゴが好き**だった
 * **1999年**に[LEGO STAR WARS](https://www.lego.com/ja-jp/themes/star-wars)が発売開始
-* これは**買わねば！！**と購入
+* これは**買わねば**！！と購入
   * Episode Iのセットが中心
 
 % 写真を入れるときは、以下のコメントを外す
@@ -98,6 +98,10 @@ BPStyle 192 / 2027 Jan 7
 * **2023年**と**2026年**の2回
 * 回ったのは、ほぼ**STAR WARSエリアのみ**
   * [ディズニーランドの公式マップ](https://disneyland.disney.go.com/en/maps/)
+
+### **STAR WARSエリア**はここ
+
+<iframe width="800" height="450" src="https://www.openstreetmap.org/export/embed.html?bbox=-117.9255%2C33.8088%2C-117.9135%2C33.8160&amp;layer=mapnik&amp;marker=33.81433%2C-117.92176" title="ディズニーランドの地図" frameborder="0"></iframe>
 
 ### **ミレニアム・ファルコン**(1/1スケール)
 
