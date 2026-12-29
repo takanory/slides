@@ -39,7 +39,7 @@ HTMLとスライドは `slides.takanory.net`_ で参照できます。
      * 2027 Jan
      * Talk
      * ja
-     * STAR WARSと私
+     * スター・ウォーズと私
      * `Slides <https://slides.takanory.net/slides/20270107bpstyle>`__
 
 2026
