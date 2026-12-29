@@ -21,6 +21,27 @@ HTMLとスライドは `slides.takanory.net`_ で参照できます。
 
 .. include from here
 
+2027
+====
+.. list-table::
+   :header-rows: 1
+   :widths: 20, 10, 10, 5, 5, 40, 10
+
+   - * event
+     * location
+     * date
+     * type
+     * lang
+     * title
+     * resource
+   - * BPStyle 192
+     * Online
+     * 2027 Jan
+     * Talk
+     * ja
+     * スターウォーズと私(仮)
+     * `Slides <https://slides.takanory.net/slides/20270107bpstyle>`__
+
 2026
 ====
 .. list-table::
@@ -974,6 +995,7 @@ Reference
   * `sphinxcontrib-mermaid <https://github.com/mgaitan/sphinxcontrib-mermaid>`_: Sphinx extension for embedding `Mermaid <https://mermaid.js.org/>`__ charts
   * `atsphinx-audioplayer <https://atsphinx.github.io/audioplayer/en/>`_: Sphinx extension that renders html content for playing audio files
   * `sphinx-nekochan <https://sphinx-nekochan.readthedocs.io/>`_: Sphinx extension for adding the Nekochan(cat) emoji to documents
+  * `sphinx-starwarsintro <https://sphinx-starwarsintro.readthedocs.io/>`_: Sphinx extension for showing a Star Wars-style opening crawl in documents and slides
 * `Cloudflare Pages <https://pages.cloudflare.com/>`_
 
   * `Cloudflare Pages documentation <https://developers.cloudflare.com/pages>`_
