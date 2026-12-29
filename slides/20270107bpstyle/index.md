@@ -1,3 +1,10 @@
+```{eval-rst}
+:og:image: _images/20270107bpstyle.png
+:og:image:alt: スター・ウォーズと私
+
+.. |cover| image:: images/20270107bpstyle.png
+```
+
 # **スター・ウォーズ**<br>と私 🌌
 
 〜新たなる冒険〜
