@@ -264,3 +264,9 @@ BPStyle 192 / 2027 Jan 7
 ## May the **Force** be with you ✨
 
 **フォース**と共にあらんことを
+
+```{figure} images/galaxys-edge-night.mp4
+:alt: 夜のスター・ウォーズエリアとミレニアム・ファルコン
+:class: controls no-scaled-link
+:width: 83%
+```
