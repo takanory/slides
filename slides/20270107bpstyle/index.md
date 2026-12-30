@@ -66,8 +66,8 @@ BPStyle 192 / 2027 Jan 7
 
 ### 今年は**公開50周年**！
 
-* 2月19日(金)：1977年公開当時の[**オリジナル版**](https://www.starwars.com/news/star-wars-50th-anniversary-theatrical-release)を[日本でも上映](https://hollywoodreporter.jp/movies/230710/)
-* 5月28日(金)：新作[**『スター・ウォーズ/スターファイター』**](https://www.phileweb.com/news/hobby/202612/01/8757.html)が公開
+* 2月19日(金)：1977年公開当時の[オリジナル版](https://www.starwars.com/news/star-wars-50th-anniversary-theatrical-release)を[日本でも上映](https://hollywoodreporter.jp/movies/230710/)
+* 5月28日(金)：新作[『スター・ウォーズ/スターファイター』](https://www.phileweb.com/news/hobby/202612/01/8757.html)が公開
   * これは**見に行くつもり**
 
 ## **レゴ**と私 🧱
@@ -104,7 +104,7 @@ BPStyle 192 / 2027 Jan 7
 :width: 43%
 ```
 
-### 最新の[**デス・スター**](https://www.lego.com/ja-jp/product/death-star-75419)がすごい
+### 最新の[デス・スター](https://www.lego.com/ja-jp/product/death-star-75419)がすごい
 
 * 9,023ピース、ミニフィギュア38体
 * **値段も凄い**：174,980円
@@ -134,7 +134,7 @@ BPStyle 192 / 2027 Jan 7
 ### **PyCon US**のあとに訪問
 
 * **2023年**と**2026年**の2回
-* 回ったのは、ほぼ**スター・ウォーズエリアのみ**
+* ほぼ**スター・ウォーズエリアのみ**
   * [ディズニーランドの公式マップ](https://disneyland.disney.go.com/en/maps/)
 
 ### **スター・ウォーズエリア**はここ
@@ -148,7 +148,7 @@ BPStyle 192 / 2027 Jan 7
 :width: 69%
 ```
 
-### [**Rise of the Resistance**](https://disneyland.disney.go.com/attractions/disneyland/star-wars-rise-of-the-resistance/)がまじですごい
+### [Rise of the Resistance](https://disneyland.disney.go.com/attractions/disneyland/star-wars-rise-of-the-resistance/)がまじですごい
 
 ```{image} images/rise-of-the-resistance.jpg
 :alt: ライズ・オブ・ザ・レジスタンスの入り口
@@ -176,7 +176,7 @@ BPStyle 192 / 2027 Jan 7
 :width: 77%
 ```
 
-### [**カンティーナ**](https://disneyland.disney.go.com/dining/disneyland/ogas-cantina/)（本物）でビールを飲む
+### [カンティーナ](https://disneyland.disney.go.com/dining/disneyland/ogas-cantina/)（本物）でビールを飲む
 
 ```{image} images/cantina.jpg
 :alt: オーガのカンティーナ
@@ -196,7 +196,7 @@ BPStyle 192 / 2027 Jan 7
 :width: 89%
 ```
 
-### [**スター・ウォーズ セレブレーション**](https://www.starwarscelebration.com/)
+### [スター・ウォーズ セレブレーション](https://www.starwarscelebration.com/)
 
 * 世界中のファンが集まる**公式イベント**
 * **2025年**に日本で開催、**2008年以来**17年ぶり
@@ -250,17 +250,17 @@ BPStyle 192 / 2027 Jan 7
 ### 次回は**2027年**にロサンゼルスで開催
 
 * 4月1日~4日、公開**50周年**の年
-* チケットはすでに[**Sold out**](https://www.starwarscelebration.com/en-us/tickets-merch/ticket-information.html)
+* チケットはすでに[Sold out](https://www.starwarscelebration.com/en-us/tickets-merch/ticket-information.html)
 * さすがに**行かない**です...
 
-## **まとめ**
+## **スター・ウォーズ**が<br>気になった？ 🚀
 
-* 気になったら**映画やドラマ**を見てみて
-  * [**Disney+**](https://www.disneyplus.com/ja-jp/brand/star-wars)なら見放題
-* グッズは[**常設店**](https://benelicstore.com/)があるよ
+* まずは**映画やドラマ**を見てみて
+  * [Disney+](https://www.disneyplus.com/ja-jp/brand/star-wars)なら見放題
+* グッズは[常設店](https://benelicstore.com/)があるよ
   * **池袋パルコ**と**大阪ルクア**
-* レゴは全国の[**レゴストア**](https://www.lego.com/ja-jp/stores)へ
+* レゴは全国の[レゴストア](https://www.lego.com/ja-jp/stores)へ
 
-## May the **Force** be with you
+## May the **Force** be with you ✨
 
 **フォース**と共にあらんことを
