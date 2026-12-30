@@ -259,6 +259,14 @@ BPStyle 192 / 2027 Jan 7
   * **池袋パルコ**と**大阪ルクア**
 * レゴは全国の[レゴストア](https://www.lego.com/ja-jp/stores)へ
 
+## **sphinx-starwarsintro** 🌌
+
+* **オープニング**を流すSphinx拡張
+  * **この発表用**に作りました
+* 良かったら**使ってみてね**
+  * [sphinx-starwarsintro.readthedocs.io](https://sphinx-starwarsintro.readthedocs.io/)
+* [GitHub](https://github.com/takanory/sphinx-starwarsintro)の**スター**よろしく ⭐
+
 ## May the **Force** be with you ✨
 
 ```{figure} images/galaxys-edge-night.mp4
