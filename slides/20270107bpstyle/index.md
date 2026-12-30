@@ -34,7 +34,7 @@ BPStyle 192 / 2027 Jan 7
 
 ```{image} images/movie-poster.jpg
 :alt: 映画館に掲示された『スカイウォーカーの夜明け』のポスター
-:width: 37%
+:width: 39%
 ```
 
 ### スター・ウォーズ、**見たことある**人？
@@ -75,7 +75,7 @@ BPStyle 192 / 2027 Jan 7
 
 ```{image} images/lego-minifigures.jpg
 :alt: レゴで作られた大きなルーク、レイア、ハン・ソロのミニフィギュア
-:width: 89%
+:width: 95%
 ```
 
 ### **レゴ スター・ウォーズ**との出会い
@@ -95,14 +95,14 @@ BPStyle 192 / 2027 Jan 7
 
 ```{image} images/lego-campaign.jpg
 :alt: セブン-イレブンのキャンペーンで当たったレゴ スター・ウォーズと当選通知
-:width: 69%
+:width: 83%
 ```
 
 ### **レゴR2-D2**
 
 ```{image} images/lego-r2d2.jpg
 :alt: レゴ R2-D2の箱
-:width: 43%
+:width: 46%
 ```
 
 ### 最新の[デス・スター](https://www.lego.com/ja-jp/product/death-star-75419)がすごい
@@ -111,7 +111,7 @@ BPStyle 192 / 2027 Jan 7
 
 ```{image} images/lego-death-star.jpg
 :alt: レゴのデス・スター
-:width: 72%
+:width: 93%
 ```
 
 ### **時間と飾る場所**がなく、<br>全然**組み立てていない**...
@@ -122,7 +122,7 @@ BPStyle 192 / 2027 Jan 7
 
 ```{image} images/disneyland-castle.jpg
 :alt: ディズニーランドの眠れる森の美女の城
-:width: 89%
+:width: 95%
 ```
 
 ### ディズニーランドには**興味がない**
@@ -136,41 +136,41 @@ BPStyle 192 / 2027 Jan 7
 * **2023年**と**2026年**の2回
 * ほぼ**スター・ウォーズエリアのみ**
 
-<iframe width="640" height="360" src="https://www.openstreetmap.org/export/embed.html?bbox=-117.9255%2C33.8088%2C-117.9135%2C33.8160&amp;layer=mapnik&amp;marker=33.81433%2C-117.92176" title="ディズニーランドの地図" frameborder="0"></iframe>
+<iframe width="640" height="360" src="https://www.openstreetmap.org/export/embed.html?bbox=-117.92476%2C33.81253%2C-117.91876%2C33.81613&amp;layer=mapnik&amp;marker=33.81433%2C-117.92176" title="ディズニーランドの地図" frameborder="0"></iframe>
 
 ### **ミレニアム・ファルコン**（実物大）
 
 ```{image} /20230617pyhackcon/images/millennium-falcon.jpg
 :alt: 実物大のミレニアム・ファルコン
-:width: 69%
+:width: 83%
 ```
 
 ### [Rise of the Resistance](https://disneyland.disney.go.com/attractions/disneyland/star-wars-rise-of-the-resistance/)がまじですごい
 
 ```{image} images/rise-of-the-resistance.jpg
 :alt: ライズ・オブ・ザ・レジスタンスの入り口
-:width: 92%
+:width: 95%
 ```
 
 ### **ストームトルーパー**（本物）と私
 
 ```{image} /20230617pyhackcon/images/trooper.jpg
 :alt: ストームトルーパーとの写真
-:width: 43%
+:width: 46%
 ```
 
 ### レジスタンスを尋問する**カイロ・レン**
 
 ```{image} images/kylo-ren.jpg
 :alt: レジスタンスのヘルメットをかぶった子どもを見下ろすカイロ・レンとストームトルーパー
-:width: 43%
+:width: 46%
 ```
 
 ### **ハン・ソロ**（本物）と私
 
 ```{image} images/han-solo.jpg
 :alt: ハン・ソロとの写真
-:width: 77%
+:width: 93%
 ```
 
 ### [カンティーナ](https://disneyland.disney.go.com/dining/disneyland/ogas-cantina/)（本物）でビールを飲む
@@ -190,7 +190,7 @@ BPStyle 192 / 2027 Jan 7
 
 ```{image} images/celebration-title.jpg
 :alt: スター・ウォーズ セレブレーション ジャパン 2025の会場
-:width: 89%
+:width: 95%
 ```
 
 ### [スター・ウォーズ セレブレーション](https://www.starwarscelebration.com/)
@@ -206,42 +206,42 @@ BPStyle 192 / 2027 Jan 7
 
 ```{image} images/celebration-badge.jpg
 :alt: 金曜日、土曜日、日曜日の3枚の1日券
-:width: 55%
+:width: 59%
 ```
 
 ### 会場の**メインステージ**
 
 ```{image} images/celebration-stage.jpg
 :alt: スター・ウォーズ セレブレーションのメインステージ
-:width: 92%
+:width: 95%
 ```
 
 ### **レゴデザイナー**によるトーク
 
 ```{image} images/celebration-lego-talk.jpg
 :alt: レゴ スター・ウォーズのデザイナーによるトーク
-:width: 92%
+:width: 95%
 ```
 
 ### **反乱軍**のコスプレイヤー
 
 ```{image} images/celebration-cosplay.jpg
 :alt: 反乱軍のコスプレイヤーの集合写真
-:width: 92%
+:width: 95%
 ```
 
 ### **赤い**チューバッカ
 
 ```{image} images/celebration-chewbacca.jpg
 :alt: 赤いチューバッカのコスプレイヤー
-:width: 32%
+:width: 35%
 ```
 
 ### おみやげに**限定Tシャツ**を購入
 
 ```{image} images/celebration-tshirt.jpg
 :alt: セレブレーションで買った限定Tシャツ
-:width: 92%
+:width: 95%
 ```
 
 ### 次回は**2027年**にロサンゼルスで開催
@@ -260,10 +260,8 @@ BPStyle 192 / 2027 Jan 7
 
 ## May the **Force** be with you ✨
 
-**フォース**と共にあらんことを
-
 ```{figure} images/galaxys-edge-night.mp4
 :alt: 夜のスター・ウォーズエリアとミレニアム・ファルコン
 :class: controls no-scaled-link
-:width: 83%
+:width: 95%
 ```
