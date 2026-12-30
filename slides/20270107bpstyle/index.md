@@ -5,9 +5,9 @@
 .. |cover| image:: images/20270107bpstyle.png
 ```
 
-# **スター・ウォーズ**<br>と私 🌌
+# **スター・ウォーズ**<br>と私
 
-〜新たなる冒険〜
+エピソード192 新たなる冒険
 
 Takanori Suzuki
 
@@ -31,6 +31,11 @@ BPStyle 192 / 2027 Jan 7
 ```
 
 ## **映画**と私 🎬
+
+```{image} images/movie-poster.jpg
+:alt: 映画館に掲示された『スカイウォーカーの夜明け』のポスター
+:width: 37%
+```
 
 ### スター・ウォーズ、**見たことある**人？
 
@@ -67,6 +72,11 @@ BPStyle 192 / 2027 Jan 7
 
 ## **レゴ**と私 🧱
 
+```{image} images/lego-minifigures.jpg
+:alt: レゴで作られた大きなルーク、レイア、ハン・ソロのミニフィギュア
+:width: 89%
+```
+
 ### **レゴ スター・ウォーズ**との出会い
 
 * 元々**レゴが好き**だった
@@ -80,6 +90,20 @@ BPStyle 192 / 2027 Jan 7
 % :width: 60%
 % ```
 
+### まさかの**キャンペーンで当選**
+
+```{image} images/lego-campaign.jpg
+:alt: セブン-イレブンのキャンペーンで当たったレゴ スター・ウォーズと当選通知
+:width: 69%
+```
+
+### **レゴR2-D2**
+
+```{image} images/lego-r2d2.jpg
+:alt: レゴ R2-D2の箱
+:width: 43%
+```
+
 ### 最新の[**デス・スター**](https://www.lego.com/ja-jp/product/death-star-75419)がすごい
 
 * 9,023ピース、ミニフィギュア38体
@@ -87,12 +111,19 @@ BPStyle 192 / 2027 Jan 7
 
 ```{image} images/lego-death-star.jpg
 :alt: レゴのデス・スター
-:width: 60%
+:width: 66%
 ```
 
 ### **広い家**に住みたい...
 
+* でも**時間と場所**がなくて全然**組み立ててない**
+
 ## **ディズニーランド**と私 🏰
+
+```{image} images/disneyland-castle.jpg
+:alt: ディズニーランドの眠れる森の美女の城
+:width: 89%
+```
 
 ### ディズニーランドには**興味がない**
 
@@ -114,41 +145,122 @@ BPStyle 192 / 2027 Jan 7
 
 ```{image} /20230617pyhackcon/images/millennium-falcon.jpg
 :alt: 実物大のミレニアム・ファルコン
-:width: 65%
+:width: 69%
 ```
 
-### [**ライズ・オブ・ザ・レジスタンス**](https://disneyland.disney.go.com/attractions/disneyland/star-wars-rise-of-the-resistance/)がまじですごい
+### [**Rise of the Resistance**](https://disneyland.disney.go.com/attractions/disneyland/star-wars-rise-of-the-resistance/)がまじですごい
 
 ```{image} images/rise-of-the-resistance.jpg
 :alt: ライズ・オブ・ザ・レジスタンスの入り口
-:width: 70%
+:width: 92%
 ```
 
 ### **ストームトルーパー**（本物）と私
 
 ```{image} /20230617pyhackcon/images/trooper.jpg
 :alt: ストームトルーパーとの写真
-:width: 40%
+:width: 43%
+```
+
+### 反乱軍に尋問する**カイロ・レン**（本物）
+
+```{image} images/kylo-ren.jpg
+:alt: 反乱軍のヘルメットをかぶった子どもを見下ろすカイロ・レンとストームトルーパー
+:width: 43%
 ```
 
 ### **ハン・ソロ**（本物）と私
 
 ```{image} images/han-solo.jpg
 :alt: ハン・ソロとの写真
-:width: 70%
+:width: 77%
 ```
 
-### [**カンティーナ**](https://disneyland.disney.go.com/dining/disneyland/ogas-cantina/)でビールを飲む
+### [**カンティーナ**](https://disneyland.disney.go.com/dining/disneyland/ogas-cantina/)（本物）でビールを飲む
 
 ```{image} images/cantina.jpg
 :alt: オーガのカンティーナ
-:width: 66%
+:width: 74%
 ```
 ```{image} images/cantina-beer.jpg
 :alt: カンティーナで飲んだビール
-:width: 21%
+:width: 23.5%
 ```
+
+### また**行きたい**けど、<br>**新しいアトラクション**できないかなぁ
 
 ## **セレブレーション**と私 🎪
 
+```{image} images/celebration-title.jpg
+:alt: スター・ウォーズ セレブレーション ジャパン 2025の会場
+:width: 89%
+```
+
+### [**スター・ウォーズ セレブレーション**](https://www.starwarscelebration.com/)
+
+* 世界中のファンが集まる**公式イベント**
+* **2025年**に日本で開催、**2008年以来**17年ぶり
+  * 4月18日~20日、**幕張メッセ**
+* この2025年に**初参加**！
+
+### **3日間**すべて参加
+
+* 3日通し券は**売り切れ**、**1日券を3枚**購入
+
+```{image} images/celebration-badge.jpg
+:alt: 金曜日、土曜日、日曜日の3枚の1日券
+:width: 55%
+```
+
+### 会場の**メインステージ**
+
+```{image} images/celebration-stage.jpg
+:alt: スター・ウォーズ セレブレーションのメインステージ
+:width: 92%
+```
+
+### **レゴデザイナー**によるトーク
+
+```{image} images/celebration-lego-talk.jpg
+:alt: レゴ スター・ウォーズのデザイナーによるトーク
+:width: 92%
+```
+
+### **反乱軍**のコスプレイヤー
+
+```{image} images/celebration-cosplay.jpg
+:alt: 反乱軍のコスプレイヤーの集合写真
+:width: 92%
+```
+
+### **赤い**チューバッカ
+
+```{image} images/celebration-chewbacca.jpg
+:alt: 赤いチューバッカのコスプレイヤー
+:width: 32%
+```
+
+### おみやげに**限定Tシャツ**を購入
+
+```{image} images/celebration-tshirt.jpg
+:alt: セレブレーションで買った限定Tシャツ
+:width: 92%
+```
+
+### 次回は**2027年**にロサンゼルスで開催
+
+* 4月1日~4日、公開**50周年**の年
+* チケットはすでに[**Sold out**](https://www.starwarscelebration.com/en-us/tickets-merch/ticket-information.html)
+* さすがに**行かない**です...
+
 ## **まとめ**
+
+* 気になったら**映画やドラマ**を見てみて
+  * [**Disney+**](https://www.disneyplus.com/ja-jp/brand/star-wars)なら見放題
+* グッズは[**常設店**](https://benelicstore.com/)があるよ
+  * **池袋パルコ**と**大阪ルクア**
+* レゴは全国の[**レゴストア**](https://www.lego.com/ja-jp/stores)へ
+
+## May the **Force** be with you
+
+**フォース**と共にあらんことを
