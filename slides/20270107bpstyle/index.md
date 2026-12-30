@@ -42,7 +42,7 @@ BPStyle 192 / 2027 Jan 7
 ### 最初の**出会い**
 
 * 最初は**多分テレビ**で見た
-* 映画館で見たのは、新宿での**リバイバル上映**
+* 映画館で最初に見たのは新宿の**リバイバル上映**
 
 ### **本編**は全部で9作
 
@@ -82,7 +82,7 @@ BPStyle 192 / 2027 Jan 7
 * 元々**レゴが好き**だった
 * **1999年**に[レゴ スター・ウォーズ](https://www.lego.com/ja-jp/themes/star-wars)が発売開始
 * これは**買わねば**！！と購入
-  * Episode Iのセットが中心
+  * エピソード1のセットが中心
 
 % 写真を入れるときは、以下のコメントを外す
 % ```{image} images/lego-episode1.jpg
@@ -107,7 +107,7 @@ BPStyle 192 / 2027 Jan 7
 ### 最新の[デス・スター](https://www.lego.com/ja-jp/product/death-star-75419)がすごい
 
 * 9,023ピース、ミニフィギュア38体
-* **値段も凄い**：174,980円
+* **値段もすごい**：174,980円
 
 ```{image} images/lego-death-star.jpg
 :alt: レゴのデス・スター
@@ -129,7 +129,7 @@ BPStyle 192 / 2027 Jan 7
 
 * でも、カリフォルニアとフロリダには**スター・ウォーズエリア**がある
   * Star Wars: Galaxy's Edge
-* **いくしかない！！**
+* **行くしかない！！**
 
 ### **PyCon US**のあとに訪問
 
@@ -141,11 +141,11 @@ BPStyle 192 / 2027 Jan 7
 
 <iframe width="800" height="450" src="https://www.openstreetmap.org/export/embed.html?bbox=-117.9255%2C33.8088%2C-117.9135%2C33.8160&amp;layer=mapnik&amp;marker=33.81433%2C-117.92176" title="ディズニーランドの地図" frameborder="0"></iframe>
 
-### **ミレニアム・ファルコン**(1/1スケール)
+### **ミレニアム・ファルコン**<br>（1/1スケール）
 
 ```{image} /20230617pyhackcon/images/millennium-falcon.jpg
 :alt: 実物大のミレニアム・ファルコン
-:width: 69%
+:width: 61%
 ```
 
 ### [Rise of the Resistance](https://disneyland.disney.go.com/attractions/disneyland/star-wars-rise-of-the-resistance/)がまじですごい
@@ -162,11 +162,11 @@ BPStyle 192 / 2027 Jan 7
 :width: 43%
 ```
 
-### 反乱軍に尋問する**カイロ・レン**（本物）
+### レジスタンスを尋問する**カイロ・レン**<br>（本物）
 
 ```{image} images/kylo-ren.jpg
-:alt: 反乱軍のヘルメットをかぶった子どもを見下ろすカイロ・レンとストームトルーパー
-:width: 43%
+:alt: レジスタンスのヘルメットをかぶった子どもを見下ろすカイロ・レンとストームトルーパー
+:width: 39%
 ```
 
 ### **ハン・ソロ**（本物）と私
@@ -201,7 +201,7 @@ BPStyle 192 / 2027 Jan 7
 * 世界中のファンが集まる**公式イベント**
 * **2025年**に日本で開催、**2008年以来**17年ぶり
   * 4月18日~20日、**幕張メッセ**
-* この2025年に**初参加**！
+* このとき**初参加**！
 
 ### **3日間**すべて参加
 
