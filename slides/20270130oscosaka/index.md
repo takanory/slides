@@ -426,7 +426,7 @@ with InterpreterPoolExecutor() as executor:
 
 [^pep768]: [PEP 768 – Safe external debugger interface for CPython](https://peps.python.org/pep-0768/)
 
-### **asyncio**のタスク可視化（3.14）
+### **asyncio**のタスク可視化（3.14） {nekochan}`miteru`
 
 * asyncio：通信などの**待ち時間**を有効活用
 * 動作中のプログラムの**タスク**を表示[^asyncio-ps]
