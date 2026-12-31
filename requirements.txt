@@ -4,7 +4,7 @@ myst-parser==5.2.0
 Sphinx==9.2.0
 sphinx-nekochan==0.5.0
 sphinx-revealjs==3.2.1
-sphinx-starwarsintro==0.1.1
+sphinx-starwarsintro==0.2.0
 sphinx_design==0.8.0
 sphinxcontrib-mermaid==2.1.1
 sphinxext-opengraph[social_cards]==0.13.0

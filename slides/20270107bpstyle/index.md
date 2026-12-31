@@ -24,6 +24,7 @@ BPStyle 192 / 2027 Jan 7
 :logo: STAR WARS and Me
 :episode: Episode 192
 :subtitle: A NEW VENTURE
+:lang: ja
 
 2027年、スター・ウォーズは公開50周年を迎え、世界中のファンがこの記念すべき年を祝おうとしていた。
 
