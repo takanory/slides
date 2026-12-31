@@ -13,6 +13,8 @@ Takanori Suzuki
 
 BPStyle 192 / 2027 Jan 7
 
+## まずは**こちら**をどうぞ
+
 ```{revealjs-break}
 :notitle:
 ```
