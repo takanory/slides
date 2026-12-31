@@ -97,12 +97,6 @@ Takanori Suzuki
 
 [^downloads]: <https://www.python.org/downloads/>
 
-### リリースハイライト
-
-* 3.13：REPLのカラー化、フリースレッドの実験ビルド
-* 3.14：t-strings、デバッガーインターフェース、Zstandard、`concurrent.interpreters`、REPLでシンタックスハイライト
-* 3.15：遅延インポート、frozendict、標準の文字コードがUTF-8に、新プロファイラーTachyon
-
 ## **注目**の新機能 {nekochan}`kitai`
 
 * **遅延インポート**（lazy import）（3.15）
@@ -373,6 +367,7 @@ with InterpreterPoolExecutor() as executor:
 
 * 新プロファイラー**Tachyon**（3.15）
 * **デバッガーインターフェース**（3.14）
+* **asyncio**のタスク可視化（3.14）
 
 ### **Tachyon**（3.15） {nekochan}`angel`
 
@@ -431,12 +426,26 @@ with InterpreterPoolExecutor() as executor:
 
 [^pep768]: [PEP 768 – Safe external debugger interface for CPython](https://peps.python.org/pep-0768/)
 
+### **asyncio**のタスク可視化（3.14）
+
+* asyncio：通信などの**待ち時間**を有効活用
+* 動作中のプログラムの**タスク**を表示[^asyncio-ps]
+
+```{code-block} bash
+# プロセスID 1234のタスクを表で表示
+% python3.14 -m asyncio ps 1234
+# タスクの呼び出し関係をツリーで表示
+% python3.14 -m asyncio pstree 1234
+```
+
+[^asyncio-ps]: [asyncioタスク可視化機能を使ってみよう | gihyo.jp](https://gihyo.jp/article/2025/09/monthly-python-2509)
+
 ## まとめ {nekochan}`good`
 
 * **注目**の新機能：遅延インポート、frozendict、t-strings
 * **うれしい**改善：対話モード（REPL）、エラーメッセージ、UTF-8、Zstandard
 * **高速化**：フリースレッド、`concurrent.interpreters`、JIT
-* **調査ツール**の進化：Tachyon、デバッガーインターフェース
+* **調査ツール**の進化：Tachyon、デバッガーインターフェース、asyncio
 
 ### **どのバージョン**を使う？ {nekochan}`kamon`
 
