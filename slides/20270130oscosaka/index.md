@@ -181,6 +181,22 @@ stock = {beer: 10}  # 辞書のキーに使う
 new_beer = beer | {"price": 900}
 ```
 
+### `frozendict`の**注意点** {nekochan}`ng`
+
+* `dict`の**サブクラスではない**
+* 値が**可変**だと**辞書のキー**にできない
+
+```{code-block} python
+>>> beer = frozendict(name="IPA", hops=["Citra"])
+>>> isinstance(beer, dict)  # dictのサブクラスではない
+False
+>>> stock = {beer: 10}  # 値のリストは可変
+Traceback (most recent call last):
+  ...
+TypeError: cannot use 'frozendict' as a dict key
+    (unhashable type: 'list')
+```
+
 ### **t-strings**（3.14） {nekochan}`memo`
 
 ### f-stringsとの**違い**
