@@ -1,6 +1,17 @@
-"""READMEのイベント表とvenues.tomlから、Journey Mapの地図を作るSphinx拡張"""
+"""READMEのイベント表とvenues.csvから、Journey Mapの地図を作るSphinx拡張
 
-import tomllib
+venues.csvの書き方:
+
+* 1行 = 1イベント。古い順に並べ、新しいイベントは末尾に追加する
+* eventにはREADME.rstのevent列と同じ名前を書く
+* 同じ会場のイベントは1本のピンにまとめる
+* latとlonが空欄なら、それより上の行にある同じ会場の座標を使う
+* 会場が移転したら、新しい座標を書く。以降の行は新しい座標を使う
+* 参加していないイベントは、venueを空欄にする
+* locationがOnlineを含むイベントは、現地で参加した場合だけ書く
+"""
+
+import csv
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -56,9 +67,9 @@ def make_link(text, url):
     return f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(text)}</a>'
 
 
-def make_popup(venue, events):
+def make_popup(venue_name, events):
     """ピンをクリックしたときに表示するHTMLを作る"""
-    html = [f"<h4>{escape(venue['name'])}</h4><p>{escape(events[0]['location'])}</p>"]
+    html = [f"<h4>{escape(venue_name)}</h4><p>{escape(events[0]['location'])}</p>"]
     for event in events:
         name = event["name"]
         name = make_link(name, event["url"]) if event["url"] else escape(name)
@@ -72,55 +83,73 @@ def make_popup(venue, events):
     return "".join(html)
 
 
-def group_by_venue(events, config, today):
+def read_venues(path):
+    """venues.csvを読み、イベント名と会場(不参加ならNone)の辞書を返す"""
+    venues = {}
+    latest = {}  # 会場名ごとの、いちばん新しい座標
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            event, name, lat, lon = (
+                (row[key] or "").strip() for key in ("event", "venue", "lat", "lon")
+            )
+            if not name:
+                venues[event] = None
+                continue
+            if lat and lon:
+                latest[name] = (float(lat), float(lon))
+            elif lat or lon:
+                logger.warning("journey map: latとlonの片方が空欄です: %s", event)
+            if name not in latest:
+                logger.warning("journey map: 会場の座標がありません: %s (%s)", name, event)
+                venues[event] = None
+                continue
+            venues[event] = (name, *latest[name])
+    return venues
+
+
+def group_by_venue(events, venues, today):
     """イベントを会場ごとにまとめる。会場が未登録のイベントは警告する"""
-    venue_index = {
-        name: i for i, venue in enumerate(config["venues"]) for name in venue["events"]
-    }
-    not_attended = set(config["not_attended"])
-    unused = set(venue_index) | not_attended
+    unused = set(venues)
     groups = {}
     for event in events:
         name = event["name"]
         unused.discard(name)
-        if name in not_attended:
-            continue
-        if name not in venue_index:
+        if name not in venues:
             if "online" not in event["location"].lower():
-                logger.warning("journey map: venues.tomlに会場がありません: %s", name)
+                logger.warning("journey map: venues.csvに会場がありません: %s", name)
             continue
-        if parse_date(event["date"]) < (today.year, today.month):
-            groups.setdefault(venue_index[name], []).append(event)
+        venue = venues[name]
+        if venue and parse_date(event["date"]) < (today.year, today.month):
+            groups.setdefault(venue, []).append(event)
     for name in sorted(unused):
         logger.warning("journey map: README.rstにイベントがありません: %s", name)
-    return [
-        (config["venues"][i], sorted(group, key=lambda e: parse_date(e["date"]), reverse=True))
-        for i, group in groups.items()
-    ]
+    for group in groups.values():
+        group.sort(key=lambda event: parse_date(event["date"]), reverse=True)
+    return groups
 
 
 def build_map(app, exception):
     if exception or app.builder.format != "html":
         return
-    config = tomllib.loads(Path(app.srcdir, "venues.toml").read_text(encoding="utf-8"))
+    venues = read_venues(Path(app.srcdir, "venues.csv"))
     events = read_events(app.env.get_doctree("index"))
-    groups = group_by_venue(events, config, date.today())
+    groups = group_by_venue(events, venues, date.today())
 
     journey_map = folium.Map()
     # 近くのピンは件数でまとめ、拡大すると会場ごとに分かれる
     cluster = MarkerCluster(options={"maxClusterRadius": 40}).add_to(journey_map)
-    for venue, venue_events in groups:
+    for (name, lat, lon), venue_events in groups.items():
         folium.Marker(
-            [venue["lat"], venue["lon"]],
-            tooltip=escape(venue["name"]),
-            popup=folium.Popup(make_popup(venue, venue_events), max_width=300, max_height=300),
+            [lat, lon],
+            tooltip=escape(name),
+            popup=folium.Popup(make_popup(name, venue_events), max_width=300, max_height=300),
         ).add_to(cluster)
     if groups:
-        points = [(venue["lat"], venue["lon"]) for venue, _ in groups]
+        points = [(lat, lon) for _, lat, lon in groups]
         journey_map.fit_bounds([[f(p[i] for p in points) for i in (0, 1)] for f in (min, max)])
     journey_map.save(Path(app.outdir, "_static", "journey-map.html"))
     logger.info(
-        "journey map: %d venues, %d events", len(groups), sum(len(g) for _, g in groups)
+        "journey map: %d venues, %d events", len(groups), sum(map(len, groups.values()))
     )
 
 
