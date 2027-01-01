@@ -9,10 +9,10 @@
    map
    license
 
-Slides by takanory (Takanori Suzuki) from talks at PyCon and other Python events around the world.
+Slides from talks at PyCons and Python events around the world, with links to videos and reports.
 
-takanory(鈴木たかのり)の発表スライドの一覧です。
-PyConなど、世界各地のイベントで発表してきました。
+各国のPyConやPythonイベントなどで発表したスライドの一覧です。
+発表動画やレポート記事へのリンクもあります。
 
 .. grid:: 2
 

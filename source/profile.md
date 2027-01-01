@@ -1,9 +1,9 @@
 # Profile
 
-Profile of Takanori Suzuki (takanory), PyCon JP Association Chair and BeProud Inc. Director.
+Profile of Takanori Suzuki (takanory), with links to social media, books, articles and interviews.
 
 鈴木たかのり(takanory)のプロフィールです。
-PyCon JP Association代表理事、ビープラウド取締役です。
+SNS、書籍、Web記事、インタビューなどのリンクもあります。
 
 ```{button-link} https://translate.google.com/translate?sl=auto&tl=en&u=https%3A%2F%2Fslides.takanory.net%2Fprofile
 :color: info
