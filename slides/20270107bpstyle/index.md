@@ -60,6 +60,23 @@ BPStyle 192 / 2027 Jan 7
 
 % 口頭で補足：スピンオフ映画やドラマ、アニメもある
 
+### エピソード7~9は**公開直後**に見た
+
+```{raw} html
+<div style="display: flex; gap: 12px; align-items: flex-start;">
+<div style="flex: 1; min-width: 0;">
+<blockquote class="twitter-tweet" data-conversation="none" data-width="300" data-lang="ja"><p lang="ja" dir="ltr">やっとスターウォーズ見に来たよ (@ TOHOシネマズ 新宿 (TOHO CINEMAS Shinjuku) in 新宿区, 東京都) <a href="https://t.co/A95r8r7ENC">https://t.co/A95r8r7ENC</a> <a href="https://t.co/0Nn0Eq7F49">pic.twitter.com/0Nn0Eq7F49</a></p>&mdash; Takanori Suzuki (@takanory) <a href="https://x.com/takanory/status/678289733806616576?ref_src=twsrc%5Etfw">2015年12月19日</a></blockquote>
+</div>
+<div style="flex: 1; min-width: 0;">
+<blockquote class="twitter-tweet" data-conversation="none" data-width="300" data-lang="ja"><p lang="ja" dir="ltr">きたぜきたぜきたぜきたぜーーーーー！！ (@ TOHOシネマズ 新宿 in 新宿区, 東京都) <a href="https://t.co/zken3I1rgi">https://t.co/zken3I1rgi</a> <a href="https://t.co/Zv9W5GuNta">pic.twitter.com/Zv9W5GuNta</a></p>&mdash; Takanori Suzuki (@takanory) <a href="https://x.com/takanory/status/941694950315569152?ref_src=twsrc%5Etfw">2017年12月15日</a></blockquote>
+</div>
+<div style="flex: 1; min-width: 0;">
+<blockquote class="twitter-tweet" data-conversation="none" data-width="300" data-lang="ja"><p lang="ja" dir="ltr">見ますよー (@ グランドシネマサンシャイン - <a href="https://x.com/cs_ikebukuro?ref_src=twsrc%5Etfw">@cs_ikebukuro</a> in 豊島区, 東京都) <a href="https://t.co/oF6MsQjAmK">https://t.co/oF6MsQjAmK</a> <a href="https://t.co/YddNNRw7Iv">pic.twitter.com/YddNNRw7Iv</a></p>&mdash; Takanori Suzuki (@takanory) <a href="https://x.com/takanory/status/1207700762505203713?ref_src=twsrc%5Etfw">2019年12月19日</a></blockquote>
+</div>
+</div>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+```
+
 ### **エピソード7~9**について
 
 * **賛否両論**あるが、まぁ**言いたいこと**はある
