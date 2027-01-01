@@ -35,6 +35,7 @@ extensions = [
     "sphinx_design",
     "atsphinx.audioplayer",
     "sphinx_nekochan",
+    "sphinx_starwarsintro",
     "sphinxcontrib.mermaid",
 ]
 
