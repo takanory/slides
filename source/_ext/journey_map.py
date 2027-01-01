@@ -34,6 +34,7 @@ def parse_date(text):
 
 
 def get_links(entry):
+    """表のセルに含まれるリンクを、(テキスト, URL)のリストで返す"""
     return [
         (ref.astext(), ref["refuri"])
         for ref in entry.findall(nodes.reference)
@@ -64,6 +65,7 @@ def read_events(doctree):
 
 
 def make_link(text, url):
+    """別タブで開くリンクのHTMLを作る"""
     return f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(text)}</a>'
 
 
@@ -129,6 +131,7 @@ def group_by_venue(events, venues, today):
 
 
 def build_map(app, exception):
+    """ビルドの最後に呼ばれ、地図を_static/journey-map.htmlに保存する"""
     if exception or app.builder.format != "html":
         return
     venues = read_venues(Path(app.srcdir, "venues.csv"))
@@ -154,5 +157,6 @@ def build_map(app, exception):
 
 
 def setup(app):
+    """Sphinx拡張として登録する"""
     app.connect("build-finished", build_map)
     return {"parallel_read_safe": True, "parallel_write_safe": True}
