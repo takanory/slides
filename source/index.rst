@@ -9,6 +9,11 @@
    map
    license
 
+Slides from talks at PyCons and Python events around the world, with links to videos and reports.
+
+各国のPyConやPythonイベントなどで発表したスライドの一覧です。
+発表動画やレポート記事へのリンクもあります。
+
 .. grid:: 2
 
    .. grid-item::

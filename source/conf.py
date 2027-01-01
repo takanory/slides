@@ -99,7 +99,7 @@ html_theme_options = {
 ogp_site_url = "https://slides.takanory.net/"
 ogp_social_cards = {
     "image": "_static/takanory.jpg",
-    "font": "Noto Sans CJK JP",
+    "font": "IPAPGothic",
 }
 # font settings for macOS and Windows
 if sys.platform == "darwin":
