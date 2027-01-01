@@ -48,7 +48,7 @@ BPStyle 192 / 2027 Jan 7
 
 * 最初は**テレビ**で見た
 * 映画館で最初に見たのは
-  * 再編集された「**特別編**」
+  * 旧三部作を再編集した「**特別編**」
 
 ### **本編**は全部で9作
 
@@ -81,22 +81,31 @@ BPStyle 192 / 2027 Jan 7
 
 * **賛否両論**あるが、まぁ**言いたいこと**はある
 * でも、作ってくれたことには**感謝**している
-  * ルーカスは**6作で終わり**と言っていたので
+  * ルーカスは**6作で終わり**と言っていた
+  * ディズニーに買われて**続三部作**が作られた
 
 ### おすすめの**見る順番**
 
 * 私は**公開順派**
-* 4 → 5 → 6 → 1 → 2 → 3 → 7 → 8 → 9
+  * 4 → 5 → 6 → 1 → 2 → 3 → 7 → 8 → 9
 * 他の例
   * **1から順番派**：1 → 2 → 3 → … → 9
   * **マチェット順**：4 → 5 → 2 → 3 → 6
 
+### **スピンオフ**の映画、ドラマも
+
+* ローグ・ワン：**おすすめ**
+* ハン・ソロ：見てない
+* マンダロリアン：**飛行機の中**で見た
+* クローン・ウォーズ：絵柄がアレだけど**面白い**
+* 他いろいろ
+
 ### 今年は**公開50周年**！
 
+* 公式ページ：[starwars.disney.co.jp/sw50th](https://starwars.disney.co.jp/sw50th)
 * 2月19日(金)：1977年公開当時の[オリジナル版](https://www.starwars.com/news/star-wars-50th-anniversary-theatrical-release)を[日本でも上映](https://hollywoodreporter.jp/movies/230710/)
 * 5月28日(金)：新作[『スター・ウォーズ/スターファイター』](https://starwars.disney.co.jp/movie/starfighter)が公開
   * これは**見に行くつもり**
-* 公式ページ：[starwars.disney.co.jp/sw50th](https://starwars.disney.co.jp/sw50th)
 
 ## **レゴ**と私 🧱
 
@@ -110,7 +119,7 @@ BPStyle 192 / 2027 Jan 7
 * 元々**レゴが好き**だった
 * **1999年**に[レゴ スター・ウォーズ](https://www.lego.com/ja-jp/themes/star-wars)が発売開始
 * これは**買わねば**！！と購入
-  * 公開されたエピソード1のセットが中心
+  * 公開直後のエピソード1のセットが中心
 
 % 写真を入れるときは、以下のコメントを外す
 % ```{image} images/lego-episode1.jpg
@@ -143,7 +152,7 @@ BPStyle 192 / 2027 Jan 7
 
 ### 最近**組み立てていない**
 
-* **時間と飾る場所**がない...
+* 組み立てる**時間**と飾る**場所**がない...
 * **広い家**に住みたい...
 
 ## **ディズニーランド**と私 🏰
@@ -155,7 +164,7 @@ BPStyle 192 / 2027 Jan 7
 
 ### ディズニーランドには**興味がない**
 
-* でも、カリフォルニアとフロリダには**スター・ウォーズエリア**がある
+* でも、カリフォルニアとフロリダのパークには**スター・ウォーズエリア**がある
   * [Star Wars: Galaxy's Edge](https://disneyworld.disney.go.com/destinations/hollywood-studios/star-wars-galaxys-edge/)
 * **行くしかない！！**
 
@@ -212,7 +221,10 @@ BPStyle 192 / 2027 Jan 7
 :width: 23.5%
 ```
 
-### また**行きたい**けど、<br>**新しいアトラクション**できないかなぁ
+### また**行く**ときは
+
+* [ライトセーバー](https://disneyland.disney.go.com/shops/disneyland/savis-workshop-handbuilt-lightsabers/)を作るか（249.99 USD）
+* [ドロイド](https://disneyland.disney.go.com/shops/disneyland/droid-depot/)を作るか（119.99 USD）
 
 ## **セレブレーション**と私 🎪
 
