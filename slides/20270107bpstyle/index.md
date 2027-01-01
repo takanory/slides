@@ -81,17 +81,22 @@ BPStyle 192 / 2027 Jan 7
 
 * **賛否両論**あるが、まぁ**言いたいこと**はある
 * でも、作ってくれたことには**感謝**している
+  * ルーカスは**6作で終わり**と言っていたので
 
 ### おすすめの**見る順番**
 
 * 私は**公開順派**
 * 4 → 5 → 6 → 1 → 2 → 3 → 7 → 8 → 9
+* 他の例
+  * **1から順番派**：1 → 2 → 3 → … → 9
+  * **マチェット順**：4 → 5 → 2 → 3 → 6
 
 ### 今年は**公開50周年**！
 
 * 2月19日(金)：1977年公開当時の[オリジナル版](https://www.starwars.com/news/star-wars-50th-anniversary-theatrical-release)を[日本でも上映](https://hollywoodreporter.jp/movies/230710/)
 * 5月28日(金)：新作[『スター・ウォーズ/スターファイター』](https://starwars.disney.co.jp/movie/starfighter)が公開
   * これは**見に行くつもり**
+* 公式ページ：[starwars.disney.co.jp/sw50th](https://starwars.disney.co.jp/sw50th)
 
 ## **レゴ**と私 🧱
 
