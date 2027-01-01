@@ -21,7 +21,7 @@ from pathlib import Path
 import folium
 from docutils import nodes
 from folium.plugins import MarkerCluster
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Template
 from sphinx.application import Sphinx
 from sphinx.util import logging
 
@@ -30,33 +30,53 @@ logger = logging.getLogger(__name__)
 HEADER = ["event", "location", "date", "type", "lang", "title", "resource"]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
+# ピンをクリックしたときに表示する内容
+POPUP_TEMPLATE = Template(
+    """
+{% macro link(text, url) %}<a href="{{ url }}" target="_blank" rel="noopener">{{ text }}</a>{% endmacro %}
+<h4>{{ venue.name }}</h4>
+<p>{{ events[0].location }}</p>
+{% for event in events %}
+<p>
+  <b>{% if event.url %}{{ link(event.name, event.url) }}{% else %}{{ event.name }}{% endif %}</b><br>
+  {{ event.date }}{% if event.type %} ({{ event.type }}){% endif %}<br>
+  {% if event.title %}{{ event.title }}<br>{% endif %}
+  {% for text, url in event.resources %}
+  {{ link(text, url) }}{{ " / " if not loop.last }}
+  {% endfor %}
+</p>
+{% endfor %}
+""",
+    autoescape=True,
+)
+
 
 @dataclass
 class Event:
     """READMEのイベント表の1行"""
 
-    name: str
-    url: str | None  # イベントのリンクがなければNone
-    location: str
-    date: str  # "2025 Sep" の形式
-    type: str
-    title: str
-    resources: list[tuple[str, str]]  # (テキスト, URL)のリスト
+    name: str  # "PyCon JP 2025"
+    url: str | None  # "https://2025.pycon.jp/" (リンクがなければNone)
+    location: str  # "Hiroshima, Japan"
+    date: str  # "2025 Sep"
+    type: str  # "Talk", "LT", "Poster", "Panel" (空の場合もある)
+    title: str  # "Python開発環境の整え方ライブデモ" (空の場合もある)
+    resources: list[tuple[str, str]]  # [("Slides", "https://..."), ("Video", "https://...")]
+
+    @property
+    def parsed_date(self) -> tuple[int, int]:
+        """dateを比較できる形にする。"2025 Sep" なら (2025, 9)"""
+        year, month = self.date.split()
+        return int(year), MONTHS.index(month) + 1
 
 
 @dataclass(frozen=True)
 class Venue:
     """地図にピンを立てる会場。辞書のキーにするのでfrozenにする"""
 
-    name: str
-    lat: float
-    lon: float
-
-
-def parse_date(text: str) -> tuple[int, int]:
-    """"2026 Oct" を (2026, 10) に変換する"""
-    year, month = text.split()
-    return int(year), MONTHS.index(month) + 1
+    name: str  # "広島国際会議場"
+    lat: float  # 34.39207
+    lon: float  # 132.45104
 
 
 def get_links(entry: nodes.entry) -> list[tuple[str, str]]:
@@ -169,12 +189,12 @@ def group_by_venue(
                 logger.warning("journey map: venues.csvに会場がありません: %s", name)
             continue
         venue = venues[name]
-        if venue and parse_date(event.date) < (today.year, today.month):
+        if venue and event.parsed_date < (today.year, today.month):
             groups.setdefault(venue, []).append(event)
     for name in sorted(unmatched_names):
         logger.warning("journey map: README.rstにイベントがありません: %s", name)
     for group in groups.values():
-        group.sort(key=lambda event: parse_date(event.date), reverse=True)
+        group.sort(key=lambda event: event.parsed_date, reverse=True)
     return groups
 
 
@@ -186,20 +206,11 @@ def build_map(app: Sphinx, exception: Exception | None) -> None:
     events = read_events(app.env.get_doctree("index"))
     groups = group_by_venue(events, venues, date.today())
 
-    # ポップアップのHTMLは_templates/journey-map-popup.htmlに書く
-    jinja_env = Environment(
-        loader=FileSystemLoader(Path(app.confdir, "_templates")),
-        autoescape=True,
-        trim_blocks=True,
-        lstrip_blocks=True,
-    )
-    template = jinja_env.get_template("journey-map-popup.html")
-
     journey_map = folium.Map()
     # 近くのピンは件数でまとめ、拡大すると会場ごとに分かれる
     cluster = MarkerCluster(options={"maxClusterRadius": 40}).add_to(journey_map)
     for venue, venue_events in groups.items():
-        popup = template.render(venue=venue, events=venue_events)
+        popup = POPUP_TEMPLATE.render(venue=venue, events=venue_events)
         folium.Marker(
             [venue.lat, venue.lon],
             tooltip=escape(venue.name),
