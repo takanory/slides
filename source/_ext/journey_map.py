@@ -12,28 +12,34 @@ venues.csvの書き方:
 """
 
 import csv
+from collections.abc import Iterable, Iterator
 from datetime import date
 from html import escape
 from pathlib import Path
+from typing import Any
 
 import folium
 from docutils import nodes
 from folium.plugins import MarkerCluster
+from sphinx.application import Sphinx
 from sphinx.util import logging
 
 logger = logging.getLogger(__name__)
+
+type Event = dict[str, Any]  # 形式はread_eventsを参照
+type Venue = tuple[str, float, float]  # (会場名, 緯度, 経度)
 
 HEADER = ["event", "location", "date", "type", "lang", "title", "resource"]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
-def parse_date(text):
+def parse_date(text: str) -> tuple[int, int]:
     """"2026 Oct" を (2026, 10) に変換する"""
     year, month = text.split()
     return int(year), MONTHS.index(month) + 1
 
 
-def get_links(entry):
+def get_links(entry: nodes.entry) -> list[tuple[str, str]]:
     """表のセルに含まれるリンクを、(テキスト, URL)のリストで返す"""
     return [
         (ref.astext(), ref["refuri"])
@@ -42,16 +48,30 @@ def get_links(entry):
     ]
 
 
-def read_events(doctree):
-    """README.rstを取り込んだページの表から、イベントの一覧を取り出す"""
+def read_events(doctree: nodes.document) -> Iterator[Event]:
+    """README.rstを取り込んだページの表から、イベントを1件ずつ取り出す
+
+    yieldする辞書の例(イベントのリンクがなければurlはNone):
+
+        {
+            "name": "PyCon JP 2025",
+            "url": "https://2025.pycon.jp/",
+            "location": "Hiroshima, Japan",
+            "date": "2025 Sep",
+            "type": "Talk",
+            "title": "Python開発環境の整え方ライブデモ",
+            "resources": [
+                ("Slides", "https://docs.google.com/presentation/..."),
+                ("Video", "https://www.youtube.com/watch?v=..."),
+            ],
+        }
+    """
     for table in doctree.findall(nodes.table):
         rows = [list(row.findall(nodes.entry)) for row in table.findall(nodes.row)]
         if not rows or [entry.astext() for entry in rows[0]] != HEADER:
             continue
         for row in rows[1:]:
-            name, location, when, type_, _, title, _ = (
-                " ".join(entry.astext().split()) for entry in row
-            )
+            name, location, when, type_, _, title, _ = (entry.astext() for entry in row)
             links = get_links(row[0])
             yield {
                 "name": name,
@@ -64,12 +84,12 @@ def read_events(doctree):
             }
 
 
-def make_link(text, url):
+def make_link(text: str, url: str) -> str:
     """別タブで開くリンクのHTMLを作る"""
     return f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(text)}</a>'
 
 
-def make_popup(venue_name, events):
+def make_popup(venue_name: str, events: list[Event]) -> str:
     """ピンをクリックしたときに表示するHTMLを作る"""
     html = [f"<h4>{escape(venue_name)}</h4><p>{escape(events[0]['location'])}</p>"]
     for event in events:
@@ -85,14 +105,25 @@ def make_popup(venue_name, events):
     return "".join(html)
 
 
-def read_venues(path):
-    """venues.csvを読み、イベント名と会場(不参加ならNone)の辞書を返す"""
+def read_venues(path: Path) -> dict[str, Venue | None]:
+    """venues.csvを読み、イベント名をキー、会場を値とする辞書を返す
+
+    会場は(会場名, 緯度, 経度)。不参加か、座標がわからなければNone。
+
+    戻り値の例:
+
+        {
+            "PyCon JP 2022": ("TOC有明", 35.63246, 139.78838),
+            "PyCon APAC 2023": ("TOC有明", 35.63246, 139.78838),
+            "PyCon US 2022": None,
+        }
+    """
     venues = {}
     latest = {}  # 会場名ごとの、いちばん新しい座標
-    with path.open(encoding="utf-8-sig", newline="") as f:
+    with path.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             event, name, lat, lon = (
-                (row[key] or "").strip() for key in ("event", "venue", "lat", "lon")
+                row[key].strip() for key in ("event", "venue", "lat", "lon")
             )
             if not name:
                 venues[event] = None
@@ -109,13 +140,15 @@ def read_venues(path):
     return venues
 
 
-def group_by_venue(events, venues, today):
+def group_by_venue(
+    events: Iterable[Event], venues: dict[str, Venue | None], today: date
+) -> dict[Venue, list[Event]]:
     """イベントを会場ごとにまとめる。会場が未登録のイベントは警告する"""
-    unused = set(venues)
+    unmatched_names = set(venues)  # READMEでまだ見つかっていない、CSVのイベント名
     groups = {}
     for event in events:
         name = event["name"]
-        unused.discard(name)
+        unmatched_names.discard(name)
         if name not in venues:
             if "online" not in event["location"].lower():
                 logger.warning("journey map: venues.csvに会場がありません: %s", name)
@@ -123,14 +156,14 @@ def group_by_venue(events, venues, today):
         venue = venues[name]
         if venue and parse_date(event["date"]) < (today.year, today.month):
             groups.setdefault(venue, []).append(event)
-    for name in sorted(unused):
+    for name in sorted(unmatched_names):
         logger.warning("journey map: README.rstにイベントがありません: %s", name)
     for group in groups.values():
         group.sort(key=lambda event: parse_date(event["date"]), reverse=True)
     return groups
 
 
-def build_map(app, exception):
+def build_map(app: Sphinx, exception: Exception | None) -> None:
     """ビルドの最後に呼ばれ、地図を_static/journey-map.htmlに保存する"""
     if exception or app.builder.format != "html":
         return
@@ -156,7 +189,7 @@ def build_map(app, exception):
     )
 
 
-def setup(app):
+def setup(app: Sphinx) -> dict[str, bool]:
     """Sphinx拡張として登録する"""
     app.connect("build-finished", build_map)
     return {"parallel_read_safe": True, "parallel_write_safe": True}
