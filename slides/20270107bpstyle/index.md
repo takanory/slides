@@ -290,6 +290,12 @@ BPStyle 192 / 2027 Jan 7
 * チケットはすでに[Sold out](https://www.starwarscelebration.com/en-us/tickets-merch/ticket-information.html)
 * さすがに**行かない**です...
 
+## **ほかにも**
+
+* ジョン・ウィリアムズの**映画音楽**と私
+* **Tシャツ**と私
+* **みなとみらいのイベント**と私
+
 ## **スター・ウォーズ**とあなた 🤝
 
 * まずは**映画やドラマ**を見てみて
