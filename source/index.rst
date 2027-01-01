@@ -6,6 +6,7 @@
    :hidden:
 
    profile
+   map
    license
 
 .. grid:: 2
@@ -27,6 +28,7 @@
       * :fas:`user` :doc:`./profile`
         (Profile slide `en <https://slides.takanory.net/slides/about-takanory/>`_ /
         `ja <https://slides.takanory.net/slides/about-takanory/index-ja.html>`_)
+      * :fas:`map-location-dot` :doc:`./map`
 
    .. grid-item::                     
 

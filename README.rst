@@ -798,7 +798,7 @@ HTMLとスライドは `slides.takanory.net`_ で参照できます。
      * `Slides <https://github.com/takanory/slides/raw/master/slides/20190808stapy/20190808stapy.pdf>`__
        `Video <https://www.youtube.com/watch?v=gKrQVJ1v7WM&t=589>`__
    - * `EuroPython 2019 <https://ep2019.europython.eu/>`__
-     * Bazel, Switzerland
+     * Basel, Switzerland
      * 2019 Jul
      * Poster
      * en
@@ -875,21 +875,21 @@ HTMLとスライドは `slides.takanory.net`_ で参照できます。
      * title
      * resource
    - * `テクトモ #7 <https://techtomo.connpass.com/event/107621/>`_
-     * Tokyo, japan
+     * Tokyo, Japan
      * 2018 Dec
      * Panel
      * ja
      * トークセッション 山口能迪＆鈴木たかのり
      * `Slides <https://github.com/takanory/slides/raw/master/slides/20181220techtomo/20181220techtomo.pdf>`__
    - * `あおもりITひとつなぎ交流会 <https://aoit.jp/news/news-4>`_
-     * Tokyo, japan
+     * Tokyo, Japan
      * 2018 Nov
      * LT
      * ja
      * Python Boot Campの紹介
      * `Slides <https://github.com/takanory/slides/raw/master/slides/20181110aoit/20181110aoit.pdf>`__
    - * `Plone Conference 2018 <https://2018.ploneconf.org/>`__
-     * Tokyo, japan
+     * Tokyo, Japan
      * 2018 Nov
      * LT
      * en
