@@ -13,24 +13,44 @@ venues.csvの書き方:
 
 import csv
 from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
 from datetime import date
 from html import escape
 from pathlib import Path
-from typing import Any
 
 import folium
 from docutils import nodes
 from folium.plugins import MarkerCluster
+from jinja2 import Environment, FileSystemLoader
 from sphinx.application import Sphinx
 from sphinx.util import logging
 
 logger = logging.getLogger(__name__)
 
-type Event = dict[str, Any]  # 形式はread_eventsを参照
-type Venue = tuple[str, float, float]  # (会場名, 緯度, 経度)
-
 HEADER = ["event", "location", "date", "type", "lang", "title", "resource"]
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+@dataclass
+class Event:
+    """READMEのイベント表の1行"""
+
+    name: str
+    url: str | None  # イベントのリンクがなければNone
+    location: str
+    date: str  # "2025 Sep" の形式
+    type: str
+    title: str
+    resources: list[tuple[str, str]]  # (テキスト, URL)のリスト
+
+
+@dataclass(frozen=True)
+class Venue:
+    """地図にピンを立てる会場。辞書のキーにするのでfrozenにする"""
+
+    name: str
+    lat: float
+    lon: float
 
 
 def parse_date(text: str) -> tuple[int, int]:
@@ -51,20 +71,20 @@ def get_links(entry: nodes.entry) -> list[tuple[str, str]]:
 def read_events(doctree: nodes.document) -> Iterator[Event]:
     """README.rstを取り込んだページの表から、イベントを1件ずつ取り出す
 
-    yieldする辞書の例(イベントのリンクがなければurlはNone):
+    yieldする値の例:
 
-        {
-            "name": "PyCon JP 2025",
-            "url": "https://2025.pycon.jp/",
-            "location": "Hiroshima, Japan",
-            "date": "2025 Sep",
-            "type": "Talk",
-            "title": "Python開発環境の整え方ライブデモ",
-            "resources": [
+        Event(
+            name="PyCon JP 2025",
+            url="https://2025.pycon.jp/",
+            location="Hiroshima, Japan",
+            date="2025 Sep",
+            type="Talk",
+            title="Python開発環境の整え方ライブデモ",
+            resources=[
                 ("Slides", "https://docs.google.com/presentation/..."),
                 ("Video", "https://www.youtube.com/watch?v=..."),
             ],
-        }
+        )
     """
     for table in doctree.findall(nodes.table):
         rows = [list(row.findall(nodes.entry)) for row in table.findall(nodes.row)]
@@ -73,48 +93,27 @@ def read_events(doctree: nodes.document) -> Iterator[Event]:
         for row in rows[1:]:
             name, location, when, type_, _, title, _ = (entry.astext() for entry in row)
             links = get_links(row[0])
-            yield {
-                "name": name,
-                "url": links[0][1] if links else None,
-                "location": location,
-                "date": when,
-                "type": type_,
-                "title": title,
-                "resources": get_links(row[6]),
-            }
-
-
-def make_link(text: str, url: str) -> str:
-    """別タブで開くリンクのHTMLを作る"""
-    return f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(text)}</a>'
-
-
-def make_popup(venue_name: str, events: list[Event]) -> str:
-    """ピンをクリックしたときに表示するHTMLを作る"""
-    html = [f"<h4>{escape(venue_name)}</h4><p>{escape(events[0]['location'])}</p>"]
-    for event in events:
-        name = event["name"]
-        name = make_link(name, event["url"]) if event["url"] else escape(name)
-        type_ = f" ({escape(event['type'])})" if event["type"] else ""
-        lines = [f"<b>{name}</b>", escape(event["date"]) + type_]
-        if event["title"]:
-            lines.append(escape(event["title"]))
-        if event["resources"]:
-            lines.append(" / ".join(make_link(*link) for link in event["resources"]))
-        html.append(f"<p>{'<br>'.join(lines)}</p>")
-    return "".join(html)
+            yield Event(
+                name=name,
+                url=links[0][1] if links else None,
+                location=location,
+                date=when,
+                type=type_,
+                title=title,
+                resources=get_links(row[6]),
+            )
 
 
 def read_venues(path: Path) -> dict[str, Venue | None]:
     """venues.csvを読み、イベント名をキー、会場を値とする辞書を返す
 
-    会場は(会場名, 緯度, 経度)。不参加か、座標がわからなければNone。
+    不参加か、座標がわからなければ、値はNone。
 
     戻り値の例:
 
         {
-            "PyCon JP 2022": ("TOC有明", 35.63246, 139.78838),
-            "PyCon APAC 2023": ("TOC有明", 35.63246, 139.78838),
+            "PyCon JP 2022": Venue("TOC有明", 35.63246, 139.78838),
+            "PyCon APAC 2023": Venue("TOC有明", 35.63246, 139.78838),
             "PyCon US 2022": None,
         }
     """
@@ -136,30 +135,46 @@ def read_venues(path: Path) -> dict[str, Venue | None]:
                 logger.warning("journey map: 会場の座標がありません: %s (%s)", name, event)
                 venues[event] = None
                 continue
-            venues[event] = (name, *latest[name])
+            venues[event] = Venue(name, *latest[name])
     return venues
 
 
 def group_by_venue(
     events: Iterable[Event], venues: dict[str, Venue | None], today: date
 ) -> dict[Venue, list[Event]]:
-    """イベントを会場ごとにまとめる。会場が未登録のイベントは警告する"""
+    """イベントを会場ごとにまとめる。会場が未登録のイベントは警告する
+
+    会場をキー、そこで開催されたイベントのリスト(新しい順)を値とする辞書を返す。
+
+    戻り値の例:
+
+        {
+            Venue("TOC有明", 35.63246, 139.78838): [
+                Event(name="PyCon JP 2024", date="2024 Sep", ...),
+                Event(name="PyCon APAC 2023", date="2023 Oct", ...),
+                Event(name="PyCon JP 2022", date="2022 Oct", ...),
+            ],
+            Venue("広島国際会議場", 34.39207, 132.45104): [
+                Event(name="PyCon JP 2025", date="2025 Sep", ...),
+            ],
+        }
+    """
     unmatched_names = set(venues)  # READMEでまだ見つかっていない、CSVのイベント名
     groups = {}
     for event in events:
-        name = event["name"]
+        name = event.name
         unmatched_names.discard(name)
         if name not in venues:
-            if "online" not in event["location"].lower():
+            if "online" not in event.location.lower():
                 logger.warning("journey map: venues.csvに会場がありません: %s", name)
             continue
         venue = venues[name]
-        if venue and parse_date(event["date"]) < (today.year, today.month):
+        if venue and parse_date(event.date) < (today.year, today.month):
             groups.setdefault(venue, []).append(event)
     for name in sorted(unmatched_names):
         logger.warning("journey map: README.rstにイベントがありません: %s", name)
     for group in groups.values():
-        group.sort(key=lambda event: parse_date(event["date"]), reverse=True)
+        group.sort(key=lambda event: parse_date(event.date), reverse=True)
     return groups
 
 
@@ -171,18 +186,27 @@ def build_map(app: Sphinx, exception: Exception | None) -> None:
     events = read_events(app.env.get_doctree("index"))
     groups = group_by_venue(events, venues, date.today())
 
+    # ポップアップのHTMLは_templates/journey-map-popup.htmlに書く
+    jinja_env = Environment(
+        loader=FileSystemLoader(Path(app.confdir, "_templates")),
+        autoescape=True,
+        trim_blocks=True,
+        lstrip_blocks=True,
+    )
+    template = jinja_env.get_template("journey-map-popup.html")
+
     journey_map = folium.Map()
     # 近くのピンは件数でまとめ、拡大すると会場ごとに分かれる
     cluster = MarkerCluster(options={"maxClusterRadius": 40}).add_to(journey_map)
-    for (name, lat, lon), venue_events in groups.items():
+    for venue, venue_events in groups.items():
+        popup = template.render(venue=venue, events=venue_events)
         folium.Marker(
-            [lat, lon],
-            tooltip=escape(name),
-            popup=folium.Popup(make_popup(name, venue_events), max_width=300, max_height=300),
+            [venue.lat, venue.lon],
+            tooltip=escape(venue.name),
+            popup=folium.Popup(popup, max_width=300, max_height=300),
         ).add_to(cluster)
-    if groups:
-        points = [(lat, lon) for _, lat, lon in groups]
-        journey_map.fit_bounds([[f(p[i] for p in points) for i in (0, 1)] for f in (min, max)])
+    # すべてのピンが収まる範囲を最初に表示する
+    journey_map.fit_bounds(cluster.get_bounds())
     journey_map.save(Path(app.outdir, "_static", "journey-map.html"))
     logger.info(
         "journey map: %d venues, %d events", len(groups), sum(map(len, groups.values()))
