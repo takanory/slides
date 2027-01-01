@@ -6,6 +6,7 @@
    :hidden:
 
    profile
+   map
    license
 
 .. grid:: 2

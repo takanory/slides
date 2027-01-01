@@ -1,0 +1,427 @@
+# Journey Map(map.md)に表示する会場の一覧
+#
+# * 1会場 = 1ピン。同じ会場で開催されたイベントは events に並べる
+# * events には README.rst の event 列と同じ名前を書く
+# * README.rst に現地開催のイベントを追加したら、ここにも追加する
+#   (追加し忘れると make html で警告が出る)
+# * location が Online を含むイベントは、現地で参加した場合だけ書く
+#   (書かなければ地図に表示しない。警告も出ない)
+
+# 現地開催だが参加していないイベント
+not_attended = [
+    "PyCon US 2022",
+]
+
+# 東京
+[[venues]]
+name = "HENNGE"
+lat = 35.65505
+lon = 139.69470
+events = [
+    "PyCon US 2026 参加報告会",
+    "PyLadies Tokyo11周年記念パーティ",
+    "EuroPython & PHPers Day 2025 参加報告会",
+    "PyCon US 2025 参加報告会",
+    "PyCon APAC 2024 参加報告会",
+    "Python mini Hack-a-thon Conference",
+]
+
+[[venues]]
+name = "日本マイクロソフト"
+lat = 35.62672
+lon = 139.74069
+events = [
+    "PyCon APAC 2025 参加報告会",
+    "あおもりITひとつなぎ交流会",
+]
+
+[[venues]]
+name = "TOC有明"
+lat = 35.63246
+lon = 139.78838
+events = [
+    "PyCon JP 2024",
+    "PyCon APAC 2023",
+    "PyCon JP 2022",
+]
+
+[[venues]]
+name = "ベルサール神田"
+lat = 35.69319
+lon = 139.76557
+events = [
+    "PyCon JP 2021",
+]
+
+[[venues]]
+name = "大田区産業プラザPiO"
+lat = 35.55872
+lon = 139.72422
+events = [
+    "PyCon JP 2019",
+    "Plone Conference 2018",
+]
+
+[[venues]]
+name = "ビープラウド"
+lat = 35.68640
+lon = 139.70351
+events = [
+    "BPStyle #109",
+    "BPLL #33",
+    "BPStyle #94",
+    "BPStyle #86",
+]
+
+[[venues]]
+name = "クラウドワークス"
+lat = 35.64236
+lon = 139.71345
+events = [
+    "テクトモ #7",
+    "テクトモ #1",
+]
+
+[[venues]]
+name = "KDX浜松町プレイス"
+lat = 35.65794
+lon = 139.75239
+events = [
+    "みんなのPython勉強会#101",
+]
+
+[[venues]]
+name = "新虎通りCORE"
+lat = 35.66528
+lon = 139.75379
+events = [
+    "みんなのPython勉強会#48",
+]
+
+[[venues]]
+name = "クリーク・アンド・リバー社"
+lat = 35.68543
+lon = 139.74055
+events = [
+    "みんなのPython勉強会#30",
+]
+
+[[venues]]
+name = "国際英語学校代々木教会ビル"
+lat = 35.68244
+lon = 139.70171
+events = [
+    "BPStudy #123",
+]
+
+[[venues]]
+name = "渋谷ヒカリエ"
+lat = 35.65918
+lon = 139.70369
+events = [
+    "ヒカ☆ラボ",
+]
+
+[[venues]]
+name = "国立情報学研究所"
+lat = 35.69239
+lon = 139.75812
+events = [
+    "OSS X Users Meeting #19",
+]
+
+# 東京以外の国内
+[[venues]]
+name = "旭川リサーチセンター"
+lat = 43.72593
+lon = 142.39298
+events = [
+    "TechRAMEN 2025 Conference",
+]
+
+[[venues]]
+name = "札幌市産業振興センター"
+lat = 43.05639
+lon = 141.38565
+events = [
+    "OSC 2024 Hokkaido",
+]
+
+[[venues]]
+name = "札幌コンベンションセンター"
+lat = 43.05701
+lon = 141.38804
+events = [
+    "OSC 2019 Hokkaido",
+]
+
+[[venues]]
+name = "静岡市コ・クリエーションスペース & B-nest"
+lat = 34.97495
+lon = 138.38625
+events = [
+    "PyCon mini Shizuoka 2026",
+    "PyCon mini Shizuoka 2024 continue",
+]
+
+[[venues]]
+name = "中日ホール&カンファレンス"
+lat = 35.16825
+lon = 136.90967
+events = [
+    "PyCon mini 東海 2025",
+    "PyCon mini Tokai 2024",
+]
+
+[[venues]]
+name = "京都リサーチパーク"
+lat = 34.99483
+lon = 135.73782
+events = [
+    "Open Source Conference 2026 Kyoto",
+]
+
+[[venues]]
+name = "大阪南港ATC"
+lat = 34.63697
+lon = 135.41345
+events = [
+    "Kansai Open Forum 2024",
+]
+
+[[venues]]
+name = "LINEヤフー 大阪グランフロントオフィス"
+lat = 34.70432
+lon = 135.49501
+events = [
+    "Python Kansai #03",
+]
+
+[[venues]]
+name = "大阪産業創造館"
+lat = 34.68405
+lon = 135.50920
+events = [
+    "OSC 2024 Osaka",
+]
+
+[[venues]]
+name = "松江テルサ"
+lat = 35.46416
+lon = 133.06198
+events = [
+    "OSC 2025 Shimane",
+]
+
+[[venues]]
+name = "広島国際会議場"
+lat = 34.39207
+lon = 132.45104
+events = [
+    "PyCon JP 2025",
+]
+
+[[venues]]
+name = "九州産業大学"
+lat = 33.67078
+lon = 130.44450
+events = [
+    "OSC 2025 Fukuoka",
+]
+
+[[venues]]
+name = "熊本城ホール"
+lat = 32.80010
+lon = 130.70405
+events = [
+    "PyCon Kyushu 2022 Kumamoto",
+]
+
+[[venues]]
+name = "琉球大学"
+lat = 26.25314
+lon = 127.76583
+events = [
+    "PythonBeginners沖縄 22",
+]
+
+[[venues]]
+name = "沖縄県市町村自治会館"
+lat = 26.21002
+lon = 127.67765
+events = [
+    "OSC 2019 Okinawa",
+]
+
+# アジア
+[[venues]]
+name = "Taipei Medical University"
+lat = 25.02525
+lon = 121.56146
+events = [
+    "PyCon Taiwan 2026",
+]
+
+[[venues]]
+name = "Humanities and Social Science Building, Academia Sinica"
+lat = 25.04106
+lon = 121.61143
+events = [
+    "PyCon TW 2023",
+    "PyCon TW 2019",
+]
+
+[[venues]]
+name = "National Science and Technology Museum"
+lat = 22.64160
+lon = 120.32269
+events = [
+    "PyCon Taiwan 2024",
+]
+
+[[venues]]
+name = "Dongguk University"
+lat = 37.55824
+lon = 126.99949
+events = [
+    "PyCon Korea 2026",
+]
+
+[[venues]]
+name = "Coex"
+lat = 37.51187
+lon = 127.05911
+events = [
+    "PyCon KR 2023",
+]
+
+[[venues]]
+name = "上海对外经贸大学"
+lat = 31.20935
+lon = 121.39370
+events = [
+    "PyCon China 2025",
+]
+
+[[venues]]
+name = "The Hong Kong Federation of Youth Groups Building"
+lat = 22.29030
+lon = 114.20804
+events = [
+    "PyCon HK 2023",
+]
+
+[[venues]]
+name = "Ateneo de Manila University"
+lat = 14.63990
+lon = 121.07820
+events = [
+    "PyCon APAC 2025",
+]
+
+[[venues]]
+name = "iAcademy Nexus"
+lat = 14.55967
+lon = 121.00810
+events = [
+    "PyCon APAC 2019",
+]
+
+[[venues]]
+name = "Universitas Nahdlatul Ulama Yogyakarta"
+lat = -7.78553
+lon = 110.33091
+events = [
+    "PyCon APAC 2024",
+]
+
+[[venues]]
+name = "Universitas Ciputra Surabaya"
+lat = -7.28526
+lon = 112.63151
+events = [
+    "PyCon ID 2019",
+]
+
+[[venues]]
+name = "Republic Polytechnic"
+lat = 1.44437
+lon = 103.78537
+events = [
+    "PyCon SG 2019",
+]
+
+[[venues]]
+name = "iSpace TTDI"
+lat = 3.13941
+lon = 101.63027
+events = [
+    "PyCon MY 2019",
+]
+
+[[venues]]
+name = "True Digital Park"
+lat = 13.68558
+lon = 100.61131
+events = [
+    "PyCon Thailand 2019",
+]
+
+# ヨーロッパ
+[[venues]]
+name = "Prague Congress Centre"
+lat = 50.06215
+lon = 14.42859
+events = [
+    "EuroPython 2025",
+]
+
+[[venues]]
+name = "The Convention Centre Dublin"
+lat = 53.34833
+lon = -6.23950
+events = [
+    "EuroPython 2022",
+]
+
+[[venues]]
+name = "Congress Center Basel"
+lat = 47.56273
+lon = 7.59912
+events = [
+    "EuroPython 2019",
+]
+
+# 北米
+[[venues]]
+name = "Long Beach Convention Center"
+lat = 33.76473
+lon = -118.19068
+events = [
+    "PyCon US 2026",
+]
+
+[[venues]]
+name = "David L. Lawrence Convention Center"
+lat = 40.44578
+lon = -79.99651
+events = [
+    "PyCon US 2025",
+    "PyCon US 2024",
+]
+
+[[venues]]
+name = "Salt Palace Convention Center"
+lat = 40.76724
+lon = -111.89537
+events = [
+    "PyCon US 2023",
+]
+
+[[venues]]
+name = "Huntington Convention Center of Cleveland"
+lat = 41.50322
+lon = -81.69429
+events = [
+    "PyCon US 2019",
+]
